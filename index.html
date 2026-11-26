@@ -538,9 +538,9 @@ dialog .bar .btn{height:38px}
           <div class="panel"><h4>Overview</h4><p><span class="id">Anemometer sonik buatan pabrik, seperti Campbell CSAT3, harganya mahal. Alat ini dibuat sebagai pengganti yang lebih murah untuk mengukur angin tiga arah (u, v, w) dan suhu sonik di stasiun eddy covariance.</span><span class="en">Commercial sonic anemometers such as the Campbell CSAT3 are expensive. This is a low-cost alternative that measures wind (u, v, w) and sonic temperature for eddy-covariance flux stations.</span></p></div>
           <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
-              <li><span class="id">PCB 4 lapis di KiCad dengan Arduino Portenta H7, 6 driver ultrasonik TI TUSS4470, 3 pengukur waktu TI TDC7200, clock 16 MHz, serta keluaran USB dan RS-485.</span><span class="en">4-layer carrier PCB in KiCad around an Arduino Portenta H7 with 6× TI TUSS4470 drivers, 3× TI TDC7200, a 16 MHz clock tree, USB and RS-485.</span></li>
+              <li><span class="id">PCB 4 lapis di KiCad berbasis Arduino Portenta H7, dengan driver ultrasonik multi-kanal, pengukur waktu presisi, serta keluaran USB dan RS-485.</span><span class="en">4-layer carrier PCB in KiCad around an Arduino Portenta H7, with multi-channel ultrasonic drivers, precision time measurement, USB and RS-485.</span></li>
               <li><span class="id">81 simulasi rangkaian (ngspice) sebelum dicetak, yang membuat beberapa komponen diganti; ERC/DRC bersih, dan skrip Python buatan saya menemukan dua pin yang bentrok.</span><span class="en">81 ngspice cases before fabrication that drove BOM changes; ERC/DRC clean; a Python check that caught two hidden pin conflicts.</span></li>
-              <li><span class="id">Kepala sensor dan casing di SolidWorks dengan simulasi CFD.</span><span class="en">SolidWorks sensor head and housing with CFD.</span></li>
+              <li><span class="id">Desain mekanik di SolidWorks dengan simulasi CFD.</span><span class="en">Mechanical design in SolidWorks with CFD.</span></li>
               <li><span class="id">Program C++ yang menghitung angin 3D sebanyak 20 kali per detik.</span><span class="en">C++ firmware computing 3D wind at 20 Hz.</span></li>
             </ol>
           </div>
@@ -550,7 +550,7 @@ dialog .bar .btn{height:38px}
             <div class="stats">
               <div class="stat"><b>4 <span class="id">lapis</span><span class="en">layers</span></b><span><span class="id">PCB, 145 × 74 mm</span><span class="en">PCB, 145 × 74 mm</span></span></div>
               <div class="stat"><b>201</b><span><span class="id">Komponen, file produksi JLCPCB</span><span class="en">Parts, JLCPCB production files</span></span></div>
-              <div class="stat"><b><span class="id">3 × 115,47 mm</span><span class="en">3 × 115.47 mm</span></b><span><span class="id">Jalur akustik, sudut 60°</span><span class="en">Acoustic paths @ 60°</span></span></div>
+              <div class="stat"><b>20 Hz</b><span><span class="id">Keluaran angin 3D</span><span class="en">3D wind output rate</span></span></div>
               <div class="stat"><b>0 / 0</b><span><span class="id">Error / warning kompilasi firmware</span><span class="en">Firmware build errors / warnings</span></span></div>
               <div class="stat wide"><b><span class="id">Berikutnya</span><span class="en">Next</span></b><span><span class="id">Perakitan, uji alat, dan kalibrasi di lapangan</span><span class="en">Bring-up and field calibration</span></span></div>
             </div>
@@ -559,10 +559,7 @@ dialog .bar .btn{height:38px}
         </div>
       </div>
       <div class="media">
-        <figure class="w4"><button type="button"><img src="sonic-pcb.jpg" alt="Top render of the 4-layer PCB" loading="lazy" width="1400" height="735" style="aspect-ratio:auto"></button><figcaption><span class="id">PCB 4 lapis, dirancang di KiCad</span><span class="en">4-layer carrier PCB, KiCad</span></figcaption></figure>
-        <figure class="w2 fit"><button type="button"><img src="sonic-cfd.jpg" alt="CFD of the sensor head" loading="lazy" width="974" height="1400" style="aspect-ratio:auto"></button><figcaption><span class="id">CFD kepala sensor</span><span class="en">CFD of the sensor head</span></figcaption></figure>
-        <figure class="w3 fit"><button type="button"><img src="sonic-housing.jpg" alt="CAD assembly of sensor head and housing" loading="lazy" width="1338" height="624" style="aspect-ratio:auto"></button><figcaption><span class="id">Casing Rev 2, SolidWorks</span><span class="en">Rev 2 housing, SolidWorks</span></figcaption></figure>
-        <figure class="w3"><button type="button"><img src="sonic-tower.jpg" alt="Planned tower installation" loading="lazy" width="1400" height="788" style="aspect-ratio:16/9"></button><figcaption><span class="id">Rencana pemasangan di menara</span><span class="en">Planned tower installation</span></figcaption></figure>
+        <figure class="w6"><button type="button"><img src="sonic-pcb.jpg" alt="Top render of the 4-layer PCB" loading="lazy" width="1400" height="735" style="aspect-ratio:auto"></button><figcaption><span class="id">PCB 4 lapis, dirancang di KiCad</span><span class="en">4-layer carrier PCB, KiCad</span></figcaption></figure>
       </div>
     </article>
 
@@ -789,7 +786,7 @@ dialog .bar .btn{height:38px}
     <div class="hw reveal">
       <div class="mono"><span class="id">Perangkat keras &amp; protokol</span><span class="en">Hardware &amp; protocols</span></div>
       <h3><span class="id">Yang biasa saya pegang di meja kerja dan di lapangan</span><span class="en">What I work with on the bench and in the field</span></h3>
-      <div class="tools"><span>Arduino Portenta H7 (STM32H7)</span><span>ESP32</span><span>Raspberry Pi</span><span>Pixhawk 6C</span><span>Pixhawk 2.4.8</span><span>DJI Phantom 4 Pro</span><span>LoRa SX1268</span><span>TI TUSS4470</span><span>TI TDC7200</span><span>I²C</span><span>SPI</span><span>UART</span><span>USB</span><span>RS-485</span><span><span class="id">Solder &amp; wiring</span><span class="en">Soldering &amp; wiring</span></span></div>
+      <div class="tools"><span>Arduino Portenta H7 (STM32H7)</span><span>ESP32</span><span>Raspberry Pi</span><span>Pixhawk 6C</span><span>Pixhawk 2.4.8</span><span>DJI Phantom 4 Pro</span><span>LoRa SX1268</span><span>I²C</span><span>SPI</span><span>UART</span><span>USB</span><span>RS-485</span><span><span class="id">Solder &amp; wiring</span><span class="en">Soldering &amp; wiring</span></span></div>
     </div>
   </div>
 </section>
