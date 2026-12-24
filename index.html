@@ -11,294 +11,735 @@
 <meta property="og:url" content="https://dimashusen.github.io/">
 <meta property="og:image" content="https://dimashusen.github.io/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#173B63">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173B63'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EDH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#143354">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23143354'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EDH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Idea: an engineering portfolio laid out like a schematic set. White sheets, a faint KiCad-style dot grid,
-   numbered chapters (01–05) like drawing sheets, navy for structure and copper only for small "via" details. */
+/* Editorial Technical Datasheet — warm paper canvas, 1px hairline rules,
+   IBM Plex Sans + IBM Plex Mono, deep technical navy, restrained copper indices. */
 :root{
-  --black:#111;--white:#fff;--soft:#F5F5F5;--charcoal:#242424;--gray:#6B6B6B;--border:#E5E5E5;
-  --navy:#173B63;--navy-d:#0E2440;--navy-tint:#EEF2F7;--copper:#B4793C;
-  --head:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --r:14px;
+  --paper:#FAF9F6;
+  --surface:#FFFFFF;
+  --tint:#F2F3F0;
+  --ink:#141619;
+  --body-ink:#2B3036;
+  --muted:#5E6570;
+  --rule:#DFE2E6;
+  --rule-strong:#C6CCD4;
+  --navy:#143354;
+  --navy-dark:#0D233B;
+  --navy-tint:#EDF2F7;
+  --copper:#A8642C;
+  --copper-tint:#F7EFE7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --r:4px;
+  --r-lg:6px;
+  --max:1120px;
 }
-:root[data-lang="en"] .id,:root[data-lang="id"] .en{display:none!important}
-*{box-sizing:border-box}
+
+:root[data-lang="en"] .id,
+:root[data-lang="id"] .en{display:none!important}
+
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:#fff;color:var(--charcoal);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
-@media (min-width:768px){body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--body-ink);
+  font:400 15.5px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+@media (min-width:768px){body{font-size:16px}}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--navy);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
-h1,h2,h3,h4{font-family:var(--head);color:var(--black);margin:0;text-wrap:balance}
+a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--navy-dark)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4{color:var(--ink);font-family:var(--sans);font-weight:700;margin:0;text-wrap:balance}
 p{margin:0}
-ul,ol{margin:0;padding:0}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+ul,ol,dl,dd,figure{margin:0;padding:0}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 @media (min-width:768px){.wrap{padding:0 32px}}
-.skip{position:absolute;left:-999px;top:8px;background:#111;color:#fff;padding:8px 12px;border-radius:6px;z-index:60}
+
+.skip{
+  position:absolute;left:-9999px;top:8px;
+  background:var(--ink);color:#fff;
+  padding:8px 14px;border-radius:var(--r);
+  font-size:13px;font-weight:600;text-decoration:none;z-index:80;
+}
 .skip:focus{left:12px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.grid-bg{background-image:radial-gradient(circle,#D5DCE6 1px,transparent 1.2px);background-size:22px 22px}
 
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
-.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--black);font:800 17px var(--head);margin-right:auto;white-space:nowrap}
-.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;font:700 13px var(--head)}
+/* ---------- Navigation ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,249,246,.94);
+  backdrop-filter:saturate(160%) blur(10px);
+  -webkit-backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--ink);
+  font-weight:700;font-size:15.5px;letter-spacing:-.01em;
+  margin-right:auto;white-space:nowrap;
+}
+.brand b{
+  display:grid;place-items:center;
+  width:28px;height:28px;border-radius:var(--r);
+  background:var(--navy);color:#fff;
+  font:600 11.5px/1 var(--mono);letter-spacing:.02em;
+}
 .menu{list-style:none;display:none;gap:2px}
-.menu a{display:flex;gap:6px;align-items:baseline;text-decoration:none;color:var(--charcoal);font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap}
-.menu a i{font:500 11px var(--mono);font-style:normal;color:var(--gray)}
-.menu a:hover{background:var(--soft)}
+.menu a{
+  display:inline-flex;align-items:baseline;gap:6px;
+  text-decoration:none;color:var(--body-ink);
+  font-size:13.5px;font-weight:500;
+  padding:7px 9px;border-radius:var(--r);
+  white-space:nowrap;transition:background .15s,color .15s;
+}
+.menu a i{
+  font:500 11px/1 var(--mono);font-style:normal;color:var(--muted);
+}
+.menu a:hover{background:var(--tint);color:var(--ink)}
 .menu a.on{color:var(--navy);background:var(--navy-tint)}
-.menu a.on i{color:var(--navy)}
-.lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;font:600 12px var(--body);padding:5px 10px;border-radius:999px;cursor:pointer;color:var(--gray)}
+.menu a.on i{color:var(--copper)}
+
+.lang{
+  display:inline-flex;
+  border:1px solid var(--rule-strong);
+  border-radius:var(--r);
+  padding:2px;background:var(--surface);
+}
+.lang button{
+  border:0;background:transparent;
+  font:600 11.5px/1 var(--mono);letter-spacing:.04em;
+  padding:5px 8px;border-radius:2px;
+  cursor:pointer;color:var(--muted);
+  transition:background .15s,color .15s;
+}
+.lang button:hover{color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.burger{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer}
-.burger span,.burger span:before,.burger span:after{display:block;width:16px;height:2px;background:#111;position:relative;content:"";transition:.2s}
-.burger span:before{position:absolute;top:-5px}.burger span:after{position:absolute;top:5px}
+
+.burger{
+  width:38px;height:38px;
+  border:1px solid var(--rule-strong);
+  border-radius:var(--r);
+  background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;
+}
+.burger span,.burger span::before,.burger span::after{
+  display:block;width:16px;height:1.5px;background:var(--ink);
+  position:relative;content:"";transition:.18s ease;
+}
+.burger span::before{position:absolute;top:-5px;left:0}
+.burger span::after{position:absolute;top:5px;left:0}
 .burger[aria-expanded="true"] span{background:transparent}
-.burger[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
-.burger[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
-.menu.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:10px 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
-.menu.open a{padding:12px 10px;font-size:16px}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--navy);width:0}
-@media (min-width:1080px){.menu{display:flex}.burger{display:none}}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
-/* ---------- buttons ---------- */
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--black);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
-.btn:hover{border-color:#bbb}
+.menu.open{
+  display:flex;flex-direction:column;gap:0;
+  position:absolute;top:60px;left:0;right:0;
+  background:var(--surface);
+  border-bottom:1px solid var(--rule-strong);
+  padding:8px 20px 14px;
+  box-shadow:0 10px 24px rgba(13,35,59,.08);
+}
+.menu.open a{
+  display:flex;width:100%;
+  padding:11px 4px;font-size:15px;border-radius:0;
+  border-bottom:1px solid var(--rule);
+}
+.menu.open li:last-child a{border-bottom:0}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--navy);width:0;pointer-events:none}
+@media (min-width:1080px){
+  .menu{display:flex}
+  .burger{display:none}
+}
+
+/* ---------- Buttons ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 18px;
+  border-radius:var(--r);
+  border:1px solid var(--rule-strong);
+  background:var(--surface);color:var(--ink);
+  font:600 14px/1 var(--sans);
+  text-decoration:none;cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.btn:hover{border-color:var(--navy);color:var(--navy);background:var(--surface)}
 .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn.primary:hover{background:var(--navy-d)}
-.btn svg{width:18px;height:18px}
-.btn.icon{width:46px;padding:0}
-@media (max-width:479px){.hero .btns .btn:not(.icon){flex:1 1 calc(50% - 5px)}}
+.btn.primary:hover{background:var(--navy-dark);border-color:var(--navy-dark);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.icon{width:42px;padding:0}
+@media (max-width:479px){
+  .hero .btns{gap:6px}
+  .hero .btns .btn{height:40px;padding:0 12px;font-size:13.5px}
+  .hero .btns .btn.icon{width:40px;padding:0}
+}
 
-/* ---------- hero / cover ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero .wrap{position:relative;display:grid;gap:36px;padding-top:44px;padding-bottom:48px}
-.traces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;display:none}
-@media (min-width:1200px){.traces{display:block}}
-.hero .tag-line{display:inline-flex;align-items:center;gap:10px;color:var(--navy)}
-.hero .tag-line:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 3px #F3E6D8}
-.hero h1{font-size:clamp(42px,9vw,76px);line-height:1;letter-spacing:-.03em;margin:16px 0 14px}
-.hero h1 small{display:block;font:600 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
-.hero .headline{font:700 clamp(19px,2.6vw,24px)/1.35 var(--head);color:var(--black);max-width:640px}
-.hero .lead{color:var(--charcoal);margin:16px 0 26px;max-width:620px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--charcoal);background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 12px}
-.chip svg{width:14px;height:14px;color:var(--navy)}
-.portrait{position:relative;max-width:340px;width:100%;justify-self:center}
-.portrait img{border-radius:var(--r);aspect-ratio:3/4;object-fit:cover;width:100%;background:var(--soft)}
-.portrait .ref{position:absolute;left:-1px;bottom:18px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:0 10px 10px 0;font:500 12px/1.4 var(--mono);letter-spacing:.06em}
-.portrait .ref b{display:block;font:700 14px var(--head);letter-spacing:0}
-.portrait:before,.portrait:after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--navy)}
-.portrait:before{top:-10px;right:-10px;border-left:0;border-bottom:0}
-.portrait:after{bottom:-10px;left:-10px;border-right:0;border-top:0}
-@media (min-width:900px){.hero .wrap{grid-template-columns:1.35fr .9fr;align-items:center;padding-top:72px;padding-bottom:80px}.portrait{justify-self:end}}
+/* ---------- Hero ---------- */
+.hero{padding:40px 0 44px}
+@media (min-width:900px){.hero{padding:64px 0 56px}}
+.hero-grid{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.4fr .78fr;gap:56px}
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--copper);margin-bottom:14px;
+}
+.kicker::before{content:"";width:18px;height:1px;background:var(--copper)}
+.hero h1{
+  font-size:clamp(38px,7vw,62px);
+  line-height:1.03;letter-spacing:-.03em;
+  margin-bottom:14px;
+}
+.hero .role{
+  font-size:clamp(17px,2.2vw,20px);
+  font-weight:600;line-height:1.38;
+  color:var(--navy);
+  max-width:600px;
+}
+.hero .lead{
+  color:var(--body-ink);
+  margin:16px 0 24px;
+  max-width:600px;
+}
+.meta-row{
+  display:flex;flex-wrap:wrap;gap:6px 14px;
+  margin-top:24px;padding-top:16px;
+  border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted);
+}
+.meta-row>span{display:inline-flex;align-items:center}
+.meta-row>span:not(:last-child)::after{
+  content:"·";margin-left:14px;color:var(--rule-strong);font-weight:700;
+}
+@media (max-width:540px){
+  .meta-row>span:not(:last-child)::after{display:none}
+  .meta-row{gap:6px 16px}
+}
 
-/* ---------- key numbers ---------- */
-.keys{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:-1px}
-.key{background:#fff;padding:18px 16px}
-.key .k{font:800 clamp(17px,2.2vw,21px)/1.25 var(--head);color:var(--black)}
-.key .k em{font-style:normal;color:var(--navy)}
-.key p{font-size:13.5px;line-height:1.5;color:var(--gray);margin-top:6px}
-@media (min-width:900px){.keys{grid-template-columns:repeat(4,1fr)}.key{padding:22px 22px}}
-.keys-wrap{padding-top:28px;padding-bottom:8px}
+.portrait{
+  max-width:300px;width:100%;justify-self:start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:var(--r-lg);
+  padding:8px;
+}
+@media (min-width:900px){.portrait{max-width:320px;justify-self:end}}
+.portrait img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;
+  border-radius:var(--r);background:var(--tint);
+}
+.portrait figcaption{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:9px 4px 3px;
+  font-size:11px;color:var(--muted);
+}
+.portrait figcaption strong{color:var(--ink);font-weight:600}
 
-/* ---------- section scaffolding ---------- */
-section{padding:64px 0}
-@media (min-width:900px){section{padding:88px 0}}
-.label{display:flex;align-items:center;gap:10px;color:var(--navy);margin-bottom:12px}
-.label:before{content:"";width:22px;height:2px;background:var(--navy)}
-.h2{font-size:clamp(28px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em}
-.intro{color:var(--gray);margin-top:12px;max-width:680px}
+/* ---------- Proof Strip (4-column hairline) ---------- */
+.proof-wrap{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--surface)}
+.proof{display:grid;grid-template-columns:1fr 1fr}
+@media (min-width:900px){.proof{grid-template-columns:repeat(4,1fr)}}
+.proof-item{
+  padding:18px 16px;
+  border-bottom:1px solid var(--rule);
+}
+.proof-item:nth-child(odd){border-right:1px solid var(--rule)}
+.proof-item:nth-last-child(-n+2){border-bottom:0}
+@media (min-width:900px){
+  .proof-item{padding:22px 22px;border-bottom:0;border-right:1px solid var(--rule)}
+  .proof-item:first-child{padding-left:0}
+  .proof-item:last-child{padding-right:0;border-right:0}
+}
+.proof-item .val{
+  font-size:16.5px;font-weight:700;line-height:1.25;color:var(--ink);
+  letter-spacing:-.01em;
+}
+.proof-item .val em{font-style:normal;color:var(--navy)}
+.proof-item p{
+  font-size:13px;line-height:1.45;color:var(--muted);margin-top:5px;
+}
 
-/* ---------- profile + contents ---------- */
+/* ---------- Shared Section Scaffolding ---------- */
+.sec{padding:56px 0}
+@media (min-width:900px){.sec{padding:76px 0}}
+.sec-label{
+  display:flex;align-items:center;gap:10px;
+  color:var(--copper);margin-bottom:10px;
+}
+.sec-label::before{content:"";width:18px;height:1px;background:var(--copper)}
+.h2{
+  font-size:clamp(26px,3.8vw,34px);
+  line-height:1.15;letter-spacing:-.02em;
+}
+
+/* ---------- 00 Profile & Index ---------- */
 .profile{display:grid;gap:40px}
-.profile .txt p+p{margin-top:14px}
-.facts{margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--border)}
-.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:15px}
-.facts dt{color:var(--gray);font-size:13px;font-weight:600;padding-top:2px}
-.facts dd{margin:0;color:var(--black)}
-.toc{list-style:none;display:grid;gap:10px}
-.toc a{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:var(--r);text-decoration:none;color:inherit;background:#fff;transition:border-color .15s,transform .15s}
-.toc a:hover{border-color:var(--navy);transform:translateX(3px)}
-.toc .n{display:grid;place-items:center;height:64px;border-radius:10px;background:var(--navy) center/cover;color:#fff;font:800 22px var(--head);position:relative;overflow:hidden}
-.toc .n:before{content:"";position:absolute;inset:0;background:rgba(14,36,64,.62)}
-.toc .n span{position:relative}
-.toc h3{font-size:17px}
-.toc p{font-size:13.5px;color:var(--gray);line-height:1.45;margin-top:2px}
-@media (min-width:900px){.profile{grid-template-columns:1.1fr 1fr;gap:56px}}
+@media (min-width:900px){.profile{grid-template-columns:1.18fr .82fr;gap:56px;align-items:start}}
+.profile-txt p+p{margin-top:14px}
+.facts{margin-top:24px;border-top:1px solid var(--rule-strong)}
+.facts>div{
+  display:grid;grid-template-columns:108px 1fr;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--rule);
+  font-size:14.5px;
+}
+.facts dt{
+  font:500 11.5px/1.6 var(--mono);letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);
+}
+.facts dd{color:var(--ink)}
 
-/* ---------- chapter divider ---------- */
-.chapter{position:relative;color:#fff;background:var(--navy-d);overflow:hidden;padding:0}
-.chapter .bg{position:absolute;inset:0;background:center/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.38}
-.chapter:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,36,64,.96) 0%,rgba(14,36,64,.82) 55%,rgba(14,36,64,.45) 100%)}
-.chapter .wrap{position:relative;z-index:1;padding-top:52px;padding-bottom:52px;display:grid;gap:20px}
-.chapter .num{font:800 clamp(64px,13vw,128px)/.85 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
-.chapter .mono{color:#9EBEE2}
-.chapter h2{color:#fff;font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin-top:8px}
-.chapter p{color:#D3DDE9;max-width:560px;margin-top:10px}
-.chapter ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chapter li a{display:inline-block;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:14px}
-.chapter li a:hover{background:rgba(255,255,255,.12)}
-@media (min-width:900px){.chapter .wrap{grid-template-columns:auto 1fr;align-items:end;gap:44px;padding-top:80px;padding-bottom:72px}}
+.toc{list-style:none;border-top:1px solid var(--rule-strong)}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc a{
+  display:grid;grid-template-columns:34px 1fr 18px;gap:12px;
+  align-items:baseline;padding:14px 4px;
+  text-decoration:none;color:inherit;
+  transition:background .15s,padding-left .15s;
+}
+.toc a:hover{background:var(--surface);padding-left:10px}
+.toc .n{font:600 12.5px/1 var(--mono);color:var(--copper)}
+.toc h3{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--ink)}
+.toc p{font-size:13px;color:var(--muted);line-height:1.45;margin-top:3px}
+.toc .arr{
+  font-family:var(--mono);font-size:14px;color:var(--muted);
+  transition:transform .15s,color .15s;align-self:center;
+}
+.toc a:hover .arr{transform:translateX(3px);color:var(--navy)}
 
-/* ---------- project sheet ---------- */
-.sheet{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff}
-.sheet+.sheet{margin-top:40px}
-.sheet-head{display:grid;gap:12px;padding:22px 20px;border-bottom:1px solid var(--border);background:linear-gradient(#fff,#fff) padding-box}
-.sheet-head .idx{color:var(--copper)}
-.sheet-head h3{font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.01em}
-.sheet-head .meta{color:var(--gray);font-size:14.5px}
-.badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;background:var(--navy-tint);color:var(--navy);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
-.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--navy)}
-@media (min-width:900px){.sheet-head{grid-template-columns:1fr auto;align-items:start;padding:28px 32px}.sheet-head .badge{justify-self:end}}
-.sheet-body{display:grid;gap:0}
-.panel{padding:22px 20px;border-bottom:1px solid var(--border)}
-.panel h4{display:flex;align-items:center;gap:8px;font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
-.panel h4:before{content:"";width:7px;height:7px;border:1.5px solid var(--copper);border-radius:50%}
-.panel p{font-size:15.5px}
+/* ---------- Architectural Chapter Headers ---------- */
+.chapter{padding-top:64px;padding-bottom:28px}
+@media (min-width:900px){.chapter{padding-top:84px;padding-bottom:32px}}
+.chapter-bar{
+  border-top:2px solid var(--navy);
+  padding-top:18px;
+  display:grid;gap:14px;
+}
+@media (min-width:900px){
+  .chapter-bar{grid-template-columns:1fr auto;align-items:end;gap:24px}
+}
+.chapter .mono{color:var(--copper);margin-bottom:6px}
+.chapter h2{
+  font-size:clamp(26px,3.8vw,34px);
+  line-height:1.12;letter-spacing:-.02em;
+}
+.chapter p{color:var(--muted);margin-top:8px;max-width:600px;font-size:15px}
+.chapter ul{
+  list-style:none;display:flex;flex-wrap:wrap;gap:6px;
+}
+.chapter li a{
+  display:inline-block;
+  font:500 12px/1 var(--mono);
+  color:var(--navy);
+  text-decoration:none;
+  padding:7px 10px;
+  border:1px solid var(--rule-strong);
+  border-radius:var(--r);
+  background:var(--surface);
+  transition:border-color .15s,background .15s,color .15s;
+}
+.chapter li a:hover{border-color:var(--navy);background:var(--navy-tint)}
+
+.chapter-body{padding-bottom:12px}
+
+/* ---------- Project Datasheet (.sheet) ---------- */
+.sheet{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.sheet+.sheet{margin-top:32px}
+.sheet-head{
+  display:grid;gap:12px;
+  padding:20px;
+  border-bottom:1px solid var(--rule);
+}
+@media (min-width:900px){
+  .sheet-head{grid-template-columns:1fr auto;align-items:start;padding:26px 28px}
+}
+.sheet-head .idx{color:var(--copper);margin-bottom:4px}
+.sheet-head h3{
+  font-size:clamp(20px,2.7vw,25px);
+  line-height:1.22;letter-spacing:-.015em;
+}
+.sheet-head .meta{
+  color:var(--muted);font-size:13.5px;margin-top:5px;
+}
+.badge{
+  justify-self:start;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:3px;
+  font:600 11.5px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  background:var(--navy-tint);color:var(--navy);
+  border:1px solid #C9D7E7;
+  white-space:nowrap;
+}
+.badge.active{
+  background:var(--copper-tint);color:#7E4718;border-color:#E5C9AF;
+}
+@media (min-width:900px){.sheet-head .badge{justify-self:end;margin-top:2px}}
+
+.sheet-body{display:grid}
+@media (min-width:900px){
+  .sheet-body{grid-template-columns:1.3fr .9fr}
+  .sheet-body .col-l{border-right:1px solid var(--rule)}
+}
+.panel{padding:20px;border-bottom:1px solid var(--rule)}
+@media (min-width:900px){.panel{padding:24px 28px}}
+.sheet-body .col-l .panel:last-child,
+.sheet-body .col-r .panel:last-child{border-bottom:0}
+@media (max-width:899px){
+  .sheet-body .col-l .panel:last-child{border-bottom:1px solid var(--rule)}
+}
+.panel h4{
+  font:600 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.panel p{font-size:15px;line-height:1.65;color:var(--body-ink)}
+
+/* Numbered scope steps */
 .steps{list-style:none;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;position:relative;padding-left:38px;font-size:15.5px;line-height:1.6}
-.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font:500 12px var(--mono);color:var(--navy);background:var(--navy-tint);border-radius:6px;padding:3px 6px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--soft);border-radius:12px;padding:14px}
-.stat b{display:block;font:800 clamp(18px,2.4vw,22px)/1.2 var(--head);color:var(--navy)}
-.stat>span{display:block;font-size:12.5px;line-height:1.4;color:var(--gray);margin-top:4px}
-.stat.wide{grid-column:1/-1}
+.steps li{
+  counter-increment:s;position:relative;
+  padding-left:32px;font-size:14.75px;line-height:1.6;color:var(--body-ink);
+}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);
+  position:absolute;left:0;top:2px;
+  font:600 11.5px/1.35 var(--mono);color:var(--copper);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Hairline Specification Table */
+.specs{border-top:1px solid var(--rule)}
+.specs>div{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:9px 0;border-bottom:1px solid var(--rule);
+}
+.specs dt{font-size:13px;color:var(--muted);line-height:1.4}
+.specs dd{
+  font-size:14.5px;font-weight:700;color:var(--ink);
+  text-align:right;line-height:1.3;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.specs>div.stack{flex-direction:column;align-items:flex-start;gap:3px}
+.specs>div.stack dd{text-align:left;white-space:normal;font-size:14px;font-weight:600;color:var(--navy)}
+
+/* Tool chips — direct child selector prevents nested double borders */
 .tools{display:flex;flex-wrap:wrap;gap:6px}
-.tools span{font:500 12.5px var(--mono);color:var(--charcoal);background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px 9px}
-@media (min-width:900px){.sheet-body{grid-template-columns:1.25fr 1fr}.sheet-body .col-l{border-right:1px solid var(--border)}.panel{padding:26px 32px}}
-.sheet .media{padding:20px;background:var(--soft)}
-@media (min-width:900px){.sheet .media{padding:28px 32px}}
+.tools>span{
+  display:inline-flex;align-items:center;
+  font:500 11.5px/1.2 var(--mono);
+  color:var(--body-ink);
+  background:var(--tint);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:4px 8px;
+}
 
-/* ---------- gallery ---------- */
-.media{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:start}
+/* ---------- Curated Media Gallery ---------- */
+.media{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  padding:18px 20px 22px;
+  background:var(--tint);
+  border-top:1px solid var(--rule);
+  align-items:start;
+}
+@media (min-width:768px){
+  .media{grid-template-columns:repeat(6,1fr);gap:12px;padding:22px 28px 26px}
+}
 .media figure{margin:0;grid-column:span 2}
-.media figure.w2{grid-column:span 1}
-.media button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;border-radius:10px;overflow:hidden}
-.media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
-.media button:hover img{transform:scale(1.02)}
-.media .fit img{object-fit:contain;background:#fff}
-.media .tall img{aspect-ratio:3/4}
-.media figcaption{font-size:12.5px;color:var(--gray);line-height:1.4;margin-top:6px}
-@media (min-width:768px){.media{grid-template-columns:repeat(6,1fr);gap:14px}.media figure.w2{grid-column:span 2}.media figure.w3{grid-column:span 3}.media figure.w4{grid-column:span 4}.media figure.w6{grid-column:span 6}}
-@media (max-width:479px){.media{gap:8px}.media figcaption{font-size:11.5px}}
+.media figure.half{grid-column:span 1}
+@media (min-width:768px){
+  .media figure.c2{grid-column:span 2}
+  .media figure.c3{grid-column:span 3}
+  .media figure.c4{grid-column:span 4}
+  .media figure.c6{grid-column:span 6}
+}
+.media button{
+  display:block;width:100%;padding:0;
+  border:1px solid var(--rule);
+  border-radius:var(--r);
+  background:var(--surface);
+  cursor:zoom-in;overflow:hidden;
+  transition:border-color .15s;
+}
+.media button:hover{border-color:var(--navy)}
+.media img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  display:block;background:var(--surface);
+  transition:transform .25s ease;
+}
+.media button:hover img{transform:scale(1.015)}
+.media figure.wide img{aspect-ratio:16/9}
+.media figure.sq img{aspect-ratio:1/1}
+.media figure.tall img{aspect-ratio:3/4}
+.media figure.fit img{object-fit:contain;background:#fff}
+.media figure.auto img{aspect-ratio:auto}
+.media figcaption{
+  font:400 12px/1.4 var(--sans);
+  color:var(--muted);margin-top:6px;
+}
 
-/* ---------- mini projects ---------- */
-.minis-title{margin:48px 0 16px;font-size:20px}
-.minis{display:grid;gap:14px}
-.mini{display:grid;grid-template-columns:96px 1fr;gap:14px;border:1px solid var(--border);border-radius:var(--r);padding:12px;background:#fff}
-.mini .th{border-radius:10px;overflow:hidden;background:var(--soft);aspect-ratio:1}
+/* ---------- Mini Projects ---------- */
+.minis-title{
+  font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:36px 0 12px;
+}
+.minis{display:grid;gap:12px}
+@media (min-width:768px){.minis{grid-template-columns:1fr 1fr;gap:16px}}
+.mini{
+  display:grid;grid-template-columns:88px 1fr;gap:14px;
+  padding:14px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:var(--r-lg);
+  align-items:start;
+}
+@media (min-width:768px){.mini{grid-template-columns:104px 1fr;padding:16px}}
+.mini .th{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--rule);
+  background:var(--tint);aspect-ratio:1;
+}
 .mini .th button{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
-.mini .th img{width:100%;height:100%;object-fit:cover}
+.mini .th img{width:100%;height:100%;object-fit:cover;display:block}
 .mini .th.fit img{object-fit:contain;background:#fff}
 .mini .th.none{display:grid;place-items:center;color:var(--navy)}
-.mini .th.none svg{width:40px;height:40px}
-.mini h4{font-size:16px;line-height:1.3}
-.mini .m{font-size:12.5px;color:var(--navy);font-weight:600;margin:3px 0 6px}
-.mini p{font-size:14px;line-height:1.55;color:var(--charcoal)}
-@media (min-width:768px){.minis{grid-template-columns:1fr 1fr}.mini{grid-template-columns:120px 1fr;padding:14px}}
+.mini .th.none svg{width:34px;height:34px}
+.mini h4{font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.mini .m{font:500 11.5px/1.4 var(--mono);color:var(--navy);margin:4px 0 6px}
+.mini p{font-size:13.5px;line-height:1.55;color:var(--body-ink)}
 
-/* ---------- experience timeline ---------- */
-.tl{list-style:none;position:relative;display:grid;gap:18px;margin-top:36px}
-.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--border)}
-.tl>li{position:relative;padding-left:34px}
-.tl>li:before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--copper)}
-.tl>li.now:before{border-color:var(--navy);background:var(--navy-tint)}
-.job{border:1px solid var(--border);border-radius:var(--r);padding:18px 18px;background:#fff}
-.job .when{font:500 12px var(--mono);letter-spacing:.06em;color:var(--gray);text-transform:uppercase}
-.job .when em{font-style:normal;color:var(--navy);background:var(--navy-tint);border-radius:4px;padding:1px 6px;margin-left:6px}
-.job h3{font-size:18px;margin-top:6px}
-.job .org{font-size:14.5px;color:var(--navy);font-weight:600;margin:2px 0 10px}
-.job ul{padding-left:18px}
-.tl ol,.toc{padding:0}
-.job li{font-size:15px;line-height:1.6;margin-top:4px}
-@media (min-width:900px){.tl{grid-template-columns:1fr 1fr;gap:18px 22px}.tl:before{display:none}.tl>li{padding-left:0}.tl>li:before{display:none}.job{height:100%;padding:22px 24px;border-top:3px solid var(--copper)}.tl>li.now .job{border-top-color:var(--navy)}}
-.orgs{display:grid;gap:12px;margin-top:22px}
-.orgs>div{background:var(--soft);border-radius:var(--r);padding:16px 18px}
-.orgs h4{font-size:15.5px}
-.orgs .m{font-size:13px;color:var(--gray);margin:2px 0 6px}
-.orgs p{font-size:14.5px}
-@media (min-width:900px){.orgs{grid-template-columns:repeat(3,1fr)}}
-.sub{font-size:22px;margin-top:64px}
+/* ---------- 04 Experience (Chronological Hairline Table) ---------- */
+.subhead{
+  font:600 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--copper);margin-bottom:12px;
+}
+.subhead-lg{margin-top:52px}
+.xp-list{list-style:none;border-top:1px solid var(--rule-strong)}
+.xp-list>li{
+  display:grid;gap:8px;
+  padding:20px 0;
+  border-bottom:1px solid var(--rule);
+}
+@media (min-width:768px){
+  .xp-list>li{grid-template-columns:195px 1fr;gap:28px;padding:22px 0}
+}
+.xp-date{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  font:500 12px/1.4 var(--mono);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;padding-top:2px;
+}
+.tag-now{
+  display:inline-block;
+  font:600 10.5px/1 var(--mono);letter-spacing:.06em;
+  color:var(--navy);background:var(--navy-tint);
+  border:1px solid #C9D7E7;border-radius:3px;
+  padding:3px 6px;
+}
+.xp-body h3{font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
+.xp-org{font-size:14px;font-weight:600;color:var(--navy);margin:3px 0 8px}
+.xp-body ul{padding-left:18px;display:grid;gap:4px}
+.xp-body li{font-size:14.5px;line-height:1.58;color:var(--body-ink)}
 
-/* ---------- awards ---------- */
-.awards{display:grid;gap:14px;margin-top:20px}
-.award{position:relative;border-radius:var(--r);padding:22px;background:var(--navy);color:#fff;overflow:hidden}
-.award:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:18px solid rgba(255,255,255,.06)}
-.award .mono{color:#9EBEE2}
-.award h4{color:#fff;font-size:19px;margin:8px 0 6px;line-height:1.3}
-.award p{color:#D3DDE9;font-size:14px;line-height:1.55}
-.award.alt{background:#fff;color:var(--charcoal);border:1px solid var(--border)}
-.award.alt .mono{color:var(--navy)}.award.alt h4{color:var(--black)}.award.alt p{color:var(--gray)}
-@media (min-width:900px){.awards{grid-template-columns:repeat(3,1fr)}}
-.certs{list-style:none;display:grid;gap:0;margin-top:20px;border-top:1px solid var(--border)}
-.certs li{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--border)}
-.certs .d{font:500 12px var(--mono);color:var(--gray);letter-spacing:.05em}
-.certs strong{font:700 16px var(--head);color:var(--black)}
-.certs .s{font-size:14px;color:var(--gray)}
-.certs code{font:500 12px var(--mono);color:var(--navy);background:var(--navy-tint);border-radius:4px;padding:2px 6px;justify-self:start}
-.certs li>div{display:grid;gap:4px}
-@media (min-width:900px){.certs li{grid-template-columns:140px 1fr;gap:4px 20px}}
+/* Organisations */
+.orgs{
+  display:grid;gap:0;
+  border-top:1px solid var(--rule-strong);
+  border-bottom:1px solid var(--rule);
+}
+@media (min-width:860px){.orgs{grid-template-columns:repeat(3,1fr)}}
+.orgs>div{
+  padding:18px 0;
+  border-bottom:1px solid var(--rule);
+}
+.orgs>div:last-child{border-bottom:0}
+@media (min-width:860px){
+  .orgs>div{padding:20px 22px;border-bottom:0;border-right:1px solid var(--rule)}
+  .orgs>div:first-child{padding-left:0}
+  .orgs>div:last-child{padding-right:0;border-right:0}
+}
+.orgs h4{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}
+.orgs .m{font:500 11.5px/1.4 var(--mono);color:var(--muted);margin:4px 0 7px}
+.orgs p{font-size:14px;line-height:1.55;color:var(--body-ink)}
 
-/* ---------- toolkit ---------- */
-.kit{display:grid;gap:16px;margin-top:36px}
-.cat{border:1px solid var(--border);border-radius:16px;padding:20px;background:#fff}
-.cat-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.cat-h .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
-.cat-h .ic svg{width:24px;height:24px}
-.cat-h h3{font-size:17px;line-height:1.25}
-.cat-h .mono{color:var(--gray);font-size:11px}
-.apps{list-style:none;display:grid;gap:8px}
-.apps li{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:9px 12px}
-.apps b{font:700 14.5px var(--head);color:var(--black)}
-.apps small{font-size:12.5px;color:var(--gray);line-height:1.4}
+/* Awards */
+.awards{display:grid;gap:14px}
+@media (min-width:860px){.awards{grid-template-columns:repeat(3,1fr);gap:16px}}
+.award{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--navy);
+  border-radius:var(--r-lg);
+  padding:20px;
+}
+.award.alt{border-top-color:var(--copper)}
+.award .mono{color:var(--copper)}
+.award h4{font-size:16.5px;font-weight:700;line-height:1.3;margin:8px 0 7px;color:var(--ink)}
+.award p{font-size:13.5px;line-height:1.55;color:var(--muted)}
+
+/* Certifications */
+.certs{list-style:none;border-top:1px solid var(--rule-strong)}
+.certs li{
+  display:grid;gap:4px;
+  padding:14px 0;border-bottom:1px solid var(--rule);
+}
+@media (min-width:768px){
+  .certs li{grid-template-columns:140px 1fr;gap:4px 24px;padding:15px 0}
+}
+.certs .d{
+  font:500 12px/1.5 var(--mono);color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.certs .info{display:grid;gap:3px}
+.certs strong{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.certs .s{font-size:13.5px;color:var(--muted);line-height:1.48}
+.certs code{
+  justify-self:start;margin-top:2px;
+  font:500 11.5px/1.3 var(--mono);
+  color:var(--navy);background:var(--navy-tint);
+  border:1px solid #D5E0EC;border-radius:3px;padding:2px 6px;
+}
+
+/* ---------- 05 Toolkit Matrix ---------- */
+.kit{
+  display:grid;
+  border-top:1px solid var(--rule-strong);
+  border-left:1px solid var(--rule);
+  background:var(--surface);
+}
 @media (min-width:640px){.kit{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.kit{grid-template-columns:repeat(3,1fr)}}
-.hw{margin-top:22px;border-radius:16px;padding:22px;background:var(--navy-d);color:#fff;position:relative;overflow:hidden}
-.hw h3{color:#fff;font-size:17px}
-.hw .mono{color:#9EBEE2}
-.hw .tools{margin-top:14px}
-.hw .tools span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}
+@media (min-width:980px){.kit{grid-template-columns:repeat(3,1fr)}}
+.cat{
+  padding:22px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.cat-h{
+  display:flex;align-items:baseline;gap:9px;
+  margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+.cat-h .mono{color:var(--copper);font-weight:600;flex:none}
+.cat-h h3{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}
+.apps{list-style:none;display:grid;gap:9px}
+.apps li{font-size:13.5px;line-height:1.48}
+.apps b{color:var(--ink);font-weight:600;display:block}
+.apps small{color:var(--muted);font-size:12.5px;display:block}
 
-/* ---------- contact ---------- */
-.contact{background:var(--navy-d);color:#D3DDE9;position:relative;overflow:hidden}
-.contact .grid-bg{position:absolute;inset:0;opacity:.08;background-image:radial-gradient(circle,#fff 1px,transparent 1.2px)}
-.contact .wrap{position:relative;display:grid;gap:32px}
-.contact .label{color:#9EBEE2}.contact .label:before{background:#9EBEE2}
+/* Hardware & Protocols panel (light surface, navy left accent) */
+.hw{
+  margin-top:20px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--navy);
+  border-radius:var(--r-lg);
+  padding:20px 22px;
+}
+.hw .mono{color:var(--copper)}
+.hw h3{font-size:16px;font-weight:700;margin:5px 0 14px;color:var(--ink)}
+
+/* ---------- Contact & Footer ---------- */
+.contact{
+  margin-top:64px;
+  background:var(--navy-dark);
+  color:#D3DDE9;
+  padding:56px 0 48px;
+}
+@media (min-width:900px){.contact{margin-top:80px;padding:72px 0 56px}}
+.contact-grid{display:grid;gap:36px}
+@media (min-width:900px){.contact-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}}
+.contact .sec-label{color:#A3BEDB}
+.contact .sec-label::before{background:#A3BEDB}
 .contact h2{color:#fff}
-.contact .lead{margin:14px 0 24px;max-width:560px}
-.contact .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.contact .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
-.clist{margin:0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.15)}
-.clist div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.clist dt{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9EBEE2;padding-top:3px}
-.clist dd{margin:0;color:#fff;word-break:break-word}
+.contact .lead{margin:14px 0 24px;max-width:540px;color:#CFDCEB;font-size:15.5px}
+.contact .btn{
+  background:transparent;color:#fff;
+  border-color:rgba(255,255,255,.32);
+}
+.contact .btn:hover{border-color:#fff;background:rgba(255,255,255,.08);color:#fff}
+.contact .btn.primary{background:#fff;border-color:#fff;color:var(--navy-dark)}
+.contact .btn.primary:hover{background:#EBF0F6;border-color:#EBF0F6;color:var(--navy-dark)}
+.copied{
+  font:500 12.5px/1 var(--mono);color:#A3BEDB;
+  margin-left:4px;
+}
+.clist{border-top:1px solid rgba(255,255,255,.16)}
+.clist>div{
+  display:grid;grid-template-columns:86px 1fr;gap:12px;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);
+}
+.clist dt{
+  font:500 11.5px/1.6 var(--mono);letter-spacing:.06em;
+  text-transform:uppercase;color:#A3BEDB;
+}
+.clist dd{color:#fff;font-size:14.5px;word-break:break-word}
 .clist a{color:#fff}
-.copied{align-self:center;font-size:14px;color:#9EBEE2}
-@media (min-width:900px){.contact .wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
-footer{background:var(--navy-d);border-top:1px solid rgba(255,255,255,.12);color:#9EBEE2;font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;padding-bottom:18px}
+.clist a:hover{color:#A3BEDB}
 
-/* ---------- lightbox ---------- */
-dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog::backdrop{background:rgba(10,18,30,.88)}
-dialog img{max-width:96vw;max-height:80vh;border-radius:10px;background:#fff;margin:0 auto}
-dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;color:#fff;font-size:14px}
-dialog .bar .btn{height:38px}
+footer{
+  background:var(--navy-dark);
+  border-top:1px solid rgba(255,255,255,.12);
+  color:#9BB3CD;
+  font:400 12.5px/1.4 var(--mono);
+}
+footer .wrap{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  padding-top:18px;padding-bottom:20px;
+}
 
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
+/* ---------- Lightbox Dialog ---------- */
+dialog{
+  border:0;padding:12px;background:transparent;
+  max-width:96vw;max-height:96vh;margin:auto;
+}
+dialog::backdrop{background:rgba(13,22,34,.9)}
+.lb-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+dialog img{
+  max-width:92vw;max-height:76vh;width:auto;height:auto;
+  border-radius:var(--r);background:#fff;
+  display:block;
+}
+.lb-bar{
+  width:100%;max-width:92vw;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  color:#E8EEF5;font-size:13.5px;
+}
+.lb-meta{display:flex;align-items:baseline;gap:10px;min-width:0}
+.lb-count{
+  font:500 11.5px/1 var(--mono);color:#9BB3CD;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.lb-controls{display:flex;gap:6px;flex:none}
+.lb-btn{
+  height:34px;padding:0 12px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--r);
+  background:rgba(255,255,255,.06);
+  color:#fff;font:500 12.5px/1 var(--mono);
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.lb-btn:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+.lb-btn:disabled{opacity:.35;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -326,18 +767,13 @@ dialog .bar .btn{height:38px}
 </nav>
 
 <main id="main">
-<!-- ================= COVER ================= -->
-<header class="hero grid-bg" id="home">
-  <svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#173B63" stroke-width="1.4">
-    <path d="M0 96H70l34 34v90" opacity=".25"/><path d="M0 560H60l30-30V430" opacity=".2"/>
-    <path d="M1440 70H1380l-30 30v70" opacity=".25"/><path d="M1440 600H1390l-28-28V470" opacity=".22"/>
-    <g fill="#fff" stroke="#B4793C" stroke-width="2"><circle cx="104" cy="224" r="5"/><circle cx="90" cy="426" r="5"/><circle cx="1350" cy="174" r="5"/><circle cx="1362" cy="466" r="5"/></g>
-  </svg>
-  <div class="wrap">
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
     <div>
-      <div class="tag-line mono"><span class="id">Portofolio · 2023 – 2026</span><span class="en">Portfolio · 2023 – 2026</span></div>
+      <div class="kicker mono"><span class="id">Portofolio Teknik · 2023–2026</span><span class="en">Engineering Portfolio · 2023–2026</span></div>
       <h1>Dimas Husen</h1>
-      <p class="headline"><span class="id">Sistem Embedded &amp; Desain PCB · IoT · UAV &amp; Pemetaan Drone</span><span class="en">Embedded Systems &amp; PCB Design · IoT · UAV &amp; Drone Mapping</span></p>
+      <p class="role"><span class="id">Sistem Embedded &amp; Desain PCB · IoT · UAV &amp; Pemetaan Drone</span><span class="en">Embedded Systems &amp; PCB Design · IoT · UAV &amp; Drone Mapping</span></p>
       <p class="lead"><span class="id">Mahasiswa Teknik Elektro Universitas Lampung. Saya terbiasa mengerjakan alat dari rancangan rangkaian dan PCB sampai pengujian di lapangan, dan saat ini bekerja bersama DRONILA serta mengembangkan alat ukur lingkungan di program Riset Bestari Saintek.</span><span class="en">Electrical Engineering student at Universitas Lampung. I take hardware from schematic and PCB all the way to field testing. I currently work with DRONILA and develop environmental instruments in the Riset Bestari Saintek research program.</span></p>
       <div class="btns">
         <a class="btn primary" href="#uav"><span class="id">Lihat Proyek</span><span class="en">View Projects</span></a>
@@ -345,52 +781,70 @@ dialog .bar .btn{height:38px}
         <a class="btn icon" href="https://www.linkedin.com/in/dimashusen" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
         <a class="btn icon" href="https://github.com/dimashusen" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
       </div>
-      <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Universitas Lampung</span>
-        <span class="chip"><span class="id">IPK 3,61</span><span class="en">GPA 3.61</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Bandar Lampung</span>
-        <span class="chip"><span class="id">Siap ditempatkan di luar kota</span><span class="en">Open to relocation</span></span>
+      <div class="meta-row num">
+        <span>Universitas Lampung</span>
+        <span><span class="id">IPK 3,61 / 4,00</span><span class="en">GPA 3.61 / 4.00</span></span>
+        <span>Bandar Lampung</span>
+        <span><span class="id">Siap ditempatkan di luar kota</span><span class="en">Open to relocation</span></span>
       </div>
     </div>
-    <figure class="portrait" style="margin:0">
+    <figure class="portrait">
       <img src="dimas.jpg" alt="Dimas Husen" width="1050" height="1400">
-      <figcaption class="ref"><b>Dimas Husen</b><span class="id">Teknik Elektro · Unila</span><span class="en">Electrical Eng. · Unila</span></figcaption>
+      <figcaption class="mono">
+        <strong>Dimas Husen</strong>
+        <span><span class="id">Teknik Elektro · Unila</span><span class="en">EE · Unila</span></span>
+      </figcaption>
     </figure>
   </div>
 </header>
 
-<div class="wrap keys-wrap">
-  <div class="keys">
-    <div class="key"><div class="k"><span class="id"><em>Juara 1</em> · KIDN 2025</span><span class="en"><em>1st Place</em> · KIDN 2025</span></div><p><span class="id">Ketua tim SKYFLUX, drone pengukur karbon</span><span class="en">Team leader of SKYFLUX, a drone-based eddy-covariance system</span></p></div>
-    <div class="key"><div class="k"><span class="id"><em>Juara 2</em> · KRTI 2024</span><span class="en"><em>Runner-up</em> · KRTI 2024</span></div><p><span class="id">Kontes Robot Terbang Indonesia, kategori LELA</span><span class="en">Indonesian Aerial Robot Contest, LELA division</span></p></div>
-    <div class="key"><div class="k"><em>UAV Engineer</em> · DRONILA</div><p><span class="id">Merakit dan menguji terbang multirotor, fixed-wing, dan VTOL sejak 2024</span><span class="en">Building and flight-testing multicopter, fixed-wing and VTOL since 2024</span></p></div>
-    <div class="key"><div class="k"><span class="id"><em>PCB 4 lapis</em> · 201 komponen</span><span class="en"><em>4-layer PCB</em> · 201 parts</span></div><p><span class="id">Diuji dengan simulasi SPICE sebelum dicetak</span><span class="en">Checked with SPICE simulation before fabrication</span></p></div>
+<!-- ================= PROOF STRIP ================= -->
+<div class="proof-wrap">
+  <div class="wrap">
+    <div class="proof num">
+      <div class="proof-item">
+        <div class="val"><span class="id"><em>Juara 1</em> · KIDN 2025</span><span class="en"><em>1st Place</em> · KIDN 2025</span></div>
+        <p><span class="id">Ketua tim SKYFLUX, drone pengukur karbon</span><span class="en">Team leader of SKYFLUX, aerial eddy-covariance drone</span></p>
+      </div>
+      <div class="proof-item">
+        <div class="val"><span class="id"><em>Juara 2</em> · KRTI 2024</span><span class="en"><em>Runner-up</em> · KRTI 2024</span></div>
+        <p><span class="id">Kontes Robot Terbang Indonesia, kategori LELA</span><span class="en">Indonesian Aerial Robot Contest, LELA division</span></p>
+      </div>
+      <div class="proof-item">
+        <div class="val"><em>UAV Engineer</em> · DRONILA</div>
+        <p><span class="id">Merakit dan menguji terbang multirotor, fixed-wing, dan VTOL sejak 2024</span><span class="en">Building and flight-testing multicopter, fixed-wing and VTOL since 2024</span></p>
+      </div>
+      <div class="proof-item">
+        <div class="val"><span class="id"><em>PCB 4 lapis</em> · 201 komponen</span><span class="en"><em>4-layer PCB</em> · 201 parts</span></div>
+        <p><span class="id">Diuji dengan simulasi SPICE sebelum dicetak</span><span class="en">Verified with SPICE simulation before fabrication</span></p>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ================= 00 PROFILE + CONTENTS ================= -->
-<section id="about">
+<!-- ================= 00 PROFILE & INDEX ================= -->
+<section class="sec" id="about">
   <div class="wrap profile">
-    <div class="txt">
-      <div class="label mono"><span class="id">00 · Profil</span><span class="en">00 · Profile</span></div>
+    <div class="profile-txt">
+      <div class="sec-label mono"><span class="id">00 / Profil</span><span class="en">00 / Profile</span></div>
       <h2 class="h2"><span class="id">Dari rancangan hingga uji lapangan</span><span class="en">From design to field test</span></h2>
-      <p style="margin-top:18px"><span class="id">Saya mahasiswa tingkat akhir Teknik Elektro di Universitas Lampung. Saya paling tertarik pada perangkat keras yang benar-benar dipakai di lapangan, mulai dari drone untuk pemetaan dan kompetisi sampai alat ukur lingkungan yang harus bekerja berhari-hari tanpa henti.</span><span class="en">I'm a final-year Electrical Engineering student at Universitas Lampung. I'm most interested in hardware that gets used in the field, from drones for mapping and competitions to environmental instruments that have to run for days without stopping.</span></p>
+      <p style="margin-top:16px"><span class="id">Saya mahasiswa tingkat akhir Teknik Elektro di Universitas Lampung. Saya paling tertarik pada perangkat keras yang benar-benar dipakai di lapangan, mulai dari drone untuk pemetaan dan kompetisi sampai alat ukur lingkungan yang harus bekerja berhari-hari tanpa henti.</span><span class="en">I'm a final-year Electrical Engineering student at Universitas Lampung. I'm most interested in hardware that gets used in the field, from drones for mapping and competitions to environmental instruments that have to run for days without stopping.</span></p>
       <p><span class="id">Di bidang embedded dan PCB, saya merancang rangkaian di KiCad, mengujinya lewat simulasi, menulis firmware, lalu mencoba alatnya langsung di lokasi. Di bidang UAV, saya mengatur dan mengalibrasi flight controller, menganalisis log penerbangan, serta menerbangkan misi pemetaan dan mengolah hasilnya menjadi peta. Saya juga lulusan program web full-stack dan AI dari Dicoding dan Accenture, sehingga bisa membuat dashboard untuk menampilkan data.</span><span class="en">On the embedded and PCB side, I design circuits in KiCad, verify them in simulation, write firmware and test the hardware on site. On the UAV side, I configure and calibrate flight controllers, analyse flight logs, and fly mapping missions and turn the imagery into maps. I also completed a full-stack web and AI program with Dicoding and Accenture, so I can build dashboards to show the data.</span></p>
-      <dl class="facts">
+      <dl class="facts num">
         <div><dt><span class="id">Pendidikan</span><span class="en">Education</span></dt><dd><span class="id">S1 Teknik Elektro, Universitas Lampung · 2023 – perkiraan lulus April 2027</span><span class="en">B.Eng. Electrical Engineering, Universitas Lampung · 2023 – Apr 2027 (expected)</span></dd></div>
         <div><dt><span class="id">IPK</span><span class="en">GPA</span></dt><dd><span class="id">3,61 / 4,00</span><span class="en">3.61 / 4.00</span></dd></div>
         <div><dt><span class="id">Skripsi</span><span class="en">Thesis</span></dt><dd><span class="id">Anemometer ultrasonik 3D untuk pengukuran eddy covariance</span><span class="en">3D ultrasonic sonic anemometer for eddy covariance</span></dd></div>
-        <div><dt><span class="id">Bahasa</span><span class="en">Languages</span></dt><dd><span class="id">Indonesia (bahasa ibu), Inggris (menengah)</span><span class="en">Indonesian (native), English (intermediate)</span></dd></div>
+        <div><dt><span class="id">Bahasa</span><span class="en">Languages</span></dt><dd><span class="id">Indonesia (bahasa ibu), Inggris (menengah / B2)</span><span class="en">Indonesian (native), English (intermediate / B2)</span></dd></div>
       </dl>
     </div>
     <div>
-      <div class="label mono"><span class="id">Daftar isi</span><span class="en">Contents</span></div>
+      <div class="sec-label mono"><span class="id">Daftar isi</span><span class="en">Index</span></div>
       <ol class="toc">
-        <li><a href="#uav"><span class="n" style="background-image:url(skyflux-flight.jpg)"><span>01</span></span><div><h3><span class="id">UAV &amp; Drone</span><span class="en">UAV Systems</span></h3><p><span class="id">SKYFLUX (Juara 1 KIDN 2025), pesawat VTOL KRTI 2026</span><span class="en">SKYFLUX (1st place KIDN 2025), KRTI 2026 VTOL aircraft</span></p></div></a></li>
-        <li><a href="#embedded"><span class="n" style="background-image:url(sonic-pcb.jpg)"><span>02</span></span><div><h3><span class="id">Embedded, PCB &amp; Instrumentasi</span><span class="en">Embedded, PCB &amp; Instruments</span></h3><p><span class="id">Anemometer ultrasonik 3D, anemometer KP, pemantau fermentasi</span><span class="en">3D sonic anemometer, internship anemometer, fermentation monitor</span></p></div></a></li>
-        <li><a href="#mapping"><span class="n" style="background-image:url(canopy.jpg)"><span>03</span></span><div><h3><span class="id">Pemetaan Drone</span><span class="en">Drone Mapping</span></h3><p><span class="id">Ortomosaik dan analisis tutupan mangrove Petengoran</span><span class="en">Orthomosaic and land-cover analysis, Petengoran mangrove</span></p></div></a></li>
-        <li><a href="#experience"><span class="n" style="background-image:url(kidn.jpg)"><span>04</span></span><div><h3><span class="id">Pengalaman &amp; Prestasi</span><span class="en">Experience &amp; Awards</span></h3><p><span class="id">Kerja, riset, organisasi, penghargaan, sertifikasi</span><span class="en">Work, research, organisations, awards, certifications</span></p></div></a></li>
-        <li><a href="#toolkit"><span class="n" style="background-image:url(skyflux-dashboard.jpg)"><span>05</span></span><div><h3>Toolkit</h3><p><span class="id">Aplikasi dan perangkat yang saya kuasai, dikelompokkan per bidang</span><span class="en">Software and hardware I use, grouped by field</span></p></div></a></li>
+        <li><a href="#uav"><span class="n">01</span><div><h3><span class="id">UAV &amp; Drone</span><span class="en">UAV Systems</span></h3><p><span class="id">SKYFLUX (Juara 1 KIDN 2025), pesawat VTOL KRTI 2026</span><span class="en">SKYFLUX (1st place KIDN 2025), KRTI 2026 VTOL aircraft</span></p></div><span class="arr" aria-hidden="true">→</span></a></li>
+        <li><a href="#embedded"><span class="n">02</span><div><h3><span class="id">Embedded, PCB &amp; Instrumentasi</span><span class="en">Embedded, PCB &amp; Instruments</span></h3><p><span class="id">Anemometer ultrasonik 3D, anemometer KP, pemantau fermentasi</span><span class="en">3D sonic anemometer, internship anemometer, fermentation monitor</span></p></div><span class="arr" aria-hidden="true">→</span></a></li>
+        <li><a href="#mapping"><span class="n">03</span><div><h3><span class="id">Pemetaan Drone</span><span class="en">Drone Mapping</span></h3><p><span class="id">Ortomosaik dan analisis tutupan mangrove Petengoran</span><span class="en">Orthomosaic and land-cover analysis, Petengoran mangrove</span></p></div><span class="arr" aria-hidden="true">→</span></a></li>
+        <li><a href="#experience"><span class="n">04</span><div><h3><span class="id">Pengalaman &amp; Prestasi</span><span class="en">Experience &amp; Awards</span></h3><p><span class="id">Kerja, riset, organisasi, penghargaan, sertifikasi</span><span class="en">Work, research, organisations, awards, certifications</span></p></div><span class="arr" aria-hidden="true">→</span></a></li>
+        <li><a href="#toolkit"><span class="n">05</span><div><h3>Toolkit</h3><p><span class="id">Aplikasi dan perangkat yang saya kuasai, dikelompokkan per bidang</span><span class="en">Software and hardware I use, grouped by field</span></p></div><span class="arr" aria-hidden="true">→</span></a></li>
       </ol>
     </div>
   </div>
@@ -398,20 +852,25 @@ dialog .bar .btn{height:38px}
 
 <!-- ================= 01 UAV ================= -->
 <section class="chapter" id="uav">
-  <div class="bg" style="background-image:url(krti26-test.jpg)"></div>
   <div class="wrap">
-    <div class="num">01</div>
-    <div>
-      <div class="mono"><span class="id">Bab 01 · UAV</span><span class="en">Chapter 01 · UAV</span></div>
-      <h2><span class="id">UAV &amp; Drone</span><span class="en">UAV Systems</span></h2>
-      <p><span class="id">Merancang, merakit, mengatur flight controller, dan menerbangkan drone untuk kompetisi dan riset.</span><span class="en">Designing, building, tuning flight controllers and flying drones for competitions and research.</span></p>
-      <ul><li><a href="#skyflux">SKYFLUX</a></li><li><a href="#vtol"><span class="id">Pesawat VTOL KRTI 2026</span><span class="en">KRTI 2026 VTOL</span></a></li><li><a href="#uav-other"><span class="id">Proyek lainnya</span><span class="en">Other work</span></a></li></ul>
+    <div class="chapter-bar">
+      <div>
+        <div class="mono"><span class="id">01 / UAV &amp; Drone</span><span class="en">01 / UAV Systems</span></div>
+        <h2><span class="id">UAV &amp; Drone</span><span class="en">UAV Systems</span></h2>
+        <p><span class="id">Merancang, merakit, mengatur flight controller, dan menerbangkan drone untuk kompetisi dan riset.</span><span class="en">Designing, building, tuning flight controllers and flying drones for competitions and research.</span></p>
+      </div>
+      <ul>
+        <li><a href="#skyflux">01.1 SKYFLUX</a></li>
+        <li><a href="#vtol">01.2 <span class="id">VTOL KRTI 2026</span><span class="en">KRTI 2026 VTOL</span></a></li>
+        <li><a href="#uav-other"><span class="id">Lainnya</span><span class="en">Other</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
-<section style="padding-top:48px">
+
+<div class="chapter-body">
   <div class="wrap">
-    <article class="sheet reveal" id="skyflux">
+    <article class="sheet" id="skyflux">
       <div class="sheet-head">
         <div>
           <div class="idx mono">01.1</div>
@@ -422,8 +881,12 @@ dialog .bar .btn{height:38px}
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">Fluks karbon biasanya diukur dari menara eddy covariance yang diam di satu tempat. Menara seperti ini mahal dan hanya menjangkau area kecil, jadi tidak bisa menggambarkan kondisi kebun yang luas. SKYFLUX membawa pengukuran itu ke udara.</span><span class="en">Carbon flux is normally measured with eddy covariance on fixed towers. Towers are expensive and see only a small footprint, so they miss the variation across a large plantation. SKYFLUX takes the measurement into the air.</span></p></div>
-          <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">Fluks karbon biasanya diukur dari menara eddy covariance yang diam di satu tempat. Menara seperti ini mahal dan hanya menjangkau area kecil, jadi tidak bisa menggambarkan kondisi kebun yang luas. SKYFLUX membawa pengukuran itu ke udara.</span><span class="en">Carbon flux is normally measured with eddy covariance on fixed towers. Towers are expensive and see only a small footprint, so they miss the variation across a large plantation. SKYFLUX takes the measurement into the air.</span></p>
+          </div>
+          <div class="panel">
+            <h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
               <li><span class="id">Hexacopter dimodifikasi dengan lengan sensor carbon fiber 1 m. Posisi sensor ditentukan lewat simulasi CFD agar berada di aliran udara stabil (2,6–3,1 m/s), bebas hembusan baling-baling.</span><span class="en">A modified hexacopter with 1 m carbon-fibre sensor booms, placed with CFD in a smooth 2.6–3.1 m/s flow zone clear of rotor downwash.</span></li>
               <li><span class="id">Sensor gas dan kualitas udara (CO₂, CH₄, uap air, tekanan, suhu, kelembapan, PM, VOC) terhubung ke mini komputer yang mengolah data dengan Python.</span><span class="en">Gas and air-quality payload (CO₂, CH₄, H₂O, pressure, temperature, humidity, PM, VOC) feeding an onboard mini computer that preprocesses data in Python.</span></li>
@@ -431,32 +894,39 @@ dialog .bar .btn{height:38px}
               <li><span class="id">Misi otomatis dengan Pixhawk/ArduPilot, pulang otomatis saat baterai lemah atau sinyal hilang, geofence, serta baterai motor dan sensor terpisah (6S dan 4S).</span><span class="en">Autonomous waypoint missions on Pixhawk/ArduPilot with battery and lost-link RTL failsafes and a geofence; separate 6S and 4S batteries for propulsion and sensors.</span></li>
             </ol>
           </div>
-          <div class="panel"><h4><span class="id">Peran saya</span><span class="en">My role</span></h4><p><span class="id">Ketua tim dengan empat anggota, dibimbing oleh Ing. Ardian Ulvan, Ph.D.</span><span class="en">Team leader of a four-person team (supervisor: Ing. Ardian Ulvan, Ph.D.).</span></p></div>
-        </div>
-        <div>
-          <div class="panel"><h4><span class="id">Hasil</span><span class="en">Results</span></h4>
-            <div class="stats">
-              <div class="stat wide"><b><span class="id">Juara 1</span><span class="en">1st place</span></b><span><span class="id">KIDN 2025, Inovasi Drone Teknologi Terbaru</span><span class="en">KIDN 2025, Latest Drone Technology Innovation</span></span></div>
-              <div class="stat"><b>7 Hz</b><span><span class="id">Kecepatan pengambilan data</span><span class="en">Sensing rate</span></span></div>
-              <div class="stat"><b>30 km</b><span><span class="id">Jangkauan telemetri 433 MHz, tanpa halangan</span><span class="en">Telemetry range, 433 MHz line of sight</span></span></div>
-              <div class="stat"><b>&lt; 85 ms</b><span><span class="id">Delay telemetri, data hilang &lt; 5%</span><span class="en">Telemetry delay, packet loss &lt; 5%</span></span></div>
-              <div class="stat"><b><span class="id">10 menit</span><span class="en">10 min</span></b><span><span class="id">Lama terbang dengan beban sensor</span><span class="en">Flight time with sensor payload</span></span></div>
-            </div>
+          <div class="panel">
+            <h4><span class="id">Peran saya</span><span class="en">My role</span></h4>
+            <p><span class="id">Ketua tim dengan empat anggota, dibimbing oleh Ing. Ardian Ulvan, Ph.D.</span><span class="en">Team leader of a four-person team (supervisor: Ing. Ardian Ulvan, Ph.D.).</span></p>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>Pixhawk</span><span>ArduPilot</span><span>ESP32</span><span>LoRa SX1268</span><span>Python</span><span>MQTT</span><span>CFD</span></div></div>
+        </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4><span class="id">Hasil</span><span class="en">Results</span></h4>
+            <dl class="specs">
+              <div class="stack"><dt><span class="id">KIDN 2025 · Inovasi Drone Teknologi Terbaru</span><span class="en">KIDN 2025 · Latest Drone Technology Innovation</span></dt><dd><span class="id">Juara 1</span><span class="en">1st Place</span></dd></div>
+              <div><dt><span class="id">Kecepatan pengambilan data</span><span class="en">Sensing rate</span></dt><dd>7 Hz</dd></div>
+              <div><dt><span class="id">Jangkauan telemetri 433 MHz (LOS)</span><span class="en">Telemetry range, 433 MHz LOS</span></dt><dd>30 km</dd></div>
+              <div><dt><span class="id">Delay telemetri (data hilang &lt; 5%)</span><span class="en">Telemetry delay (packet loss &lt; 5%)</span></dt><dd>&lt; 85 ms</dd></div>
+              <div><dt><span class="id">Lama terbang dengan beban sensor</span><span class="en">Flight time with sensor payload</span></dt><dd><span class="id">10 menit</span><span class="en">10 min</span></dd></div>
+            </dl>
+          </div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>Pixhawk</span><span>ArduPilot</span><span>ESP32</span><span>LoRa SX1268</span><span>Python</span><span>MQTT</span><span>CFD</span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w6"><button type="button"><img src="skyflux.jpg" alt="SKYFLUX hexacopter with sensor booms" loading="lazy" width="1400" height="788" style="aspect-ratio:16/9"></button><figcaption><span class="id">Hexacopter dengan lengan sensor 1 m</span><span class="en">Hexacopter with 1 m sensor booms</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="skyflux-flight.jpg" alt="SKYFLUX in flight" loading="lazy" width="900" height="900" style="aspect-ratio:1/1"></button><figcaption><span class="id">Uji terbang</span><span class="en">Test flight</span></figcaption></figure>
-        <figure class="w4 fit"><button type="button"><img src="skyflux-dashboard.jpg" alt="SKYFLUX monitoring dashboard" loading="lazy" width="1400" height="628" style="aspect-ratio:2/1"></button><figcaption><span class="id">Dashboard pemantauan langsung</span><span class="en">Live monitoring dashboard</span></figcaption></figure>
-        <figure class="w2 fit"><button type="button"><img src="skyflux-telemetry.jpg" alt="Telemetry quality versus distance" loading="lazy" width="768" height="452"></button><figcaption><span class="id">Kualitas telemetri terhadap jarak</span><span class="en">Telemetry vs distance</span></figcaption></figure>
-        <figure class="w2 fit"><button type="button"><img src="skyflux-cfd.jpg" alt="CFD of rotor flow and sensor boom" loading="lazy" width="900" height="374"></button><figcaption><span class="id">CFD untuk posisi sensor</span><span class="en">CFD: sensor placement</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="kidn.jpg" alt="KIDN 2025 award ceremony" loading="lazy" width="1400" height="936"></button><figcaption><span class="id">Penyerahan hadiah, Des 2025</span><span class="en">Award ceremony, Dec 2025</span></figcaption></figure>
+        <figure class="c6 wide"><button type="button"><img src="skyflux.jpg" alt="SKYFLUX hexacopter with sensor booms" loading="lazy" width="1400" height="788"></button><figcaption><span class="id">Hexacopter dengan lengan sensor 1 m</span><span class="en">Hexacopter with 1 m sensor booms</span></figcaption></figure>
+        <figure class="c2 sq"><button type="button"><img src="skyflux-flight.jpg" alt="SKYFLUX in flight" loading="lazy" width="900" height="900"></button><figcaption><span class="id">Uji terbang</span><span class="en">Test flight</span></figcaption></figure>
+        <figure class="c4 fit auto"><button type="button"><img src="skyflux-dashboard.jpg" alt="SKYFLUX monitoring dashboard" loading="lazy" width="1400" height="628"></button><figcaption><span class="id">Dashboard pemantauan langsung</span><span class="en">Live monitoring dashboard</span></figcaption></figure>
+        <figure class="c2 fit"><button type="button"><img src="skyflux-telemetry.jpg" alt="Telemetry quality versus distance" loading="lazy" width="768" height="452"></button><figcaption><span class="id">Kualitas telemetri terhadap jarak</span><span class="en">Telemetry vs distance</span></figcaption></figure>
+        <figure class="c2 fit"><button type="button"><img src="skyflux-cfd.jpg" alt="CFD of rotor flow and sensor boom" loading="lazy" width="900" height="374"></button><figcaption><span class="id">CFD untuk posisi sensor</span><span class="en">CFD: sensor placement</span></figcaption></figure>
+        <figure class="c2"><button type="button"><img src="kidn.jpg" alt="KIDN 2025 award ceremony" loading="lazy" width="1400" height="936"></button><figcaption><span class="id">Penyerahan hadiah, Des 2025</span><span class="en">Award ceremony, Dec 2025</span></figcaption></figure>
       </div>
     </article>
 
-    <article class="sheet reveal" id="vtol">
+    <article class="sheet" id="vtol">
       <div class="sheet-head">
         <div>
           <div class="idx mono">01.2</div>
@@ -467,8 +937,12 @@ dialog .bar .btn{height:38px}
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">KRTI 2026 menantang tim membuat pesawat tanpa awak yang mengantar obat dan alat medis secara otomatis dalam jarak jauh. Pesawatnya harus bisa lepas landas tegak di tempat sempit, tapi tetap hemat energi saat terbang jauh seperti pesawat bersayap.</span><span class="en">KRTI 2026 asks for a UAV that delivers medical supplies autonomously over a long route. The aircraft needs vertical take-off for small sites and fixed-wing efficiency for distance.</span></p></div>
-          <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">KRTI 2026 menantang tim membuat pesawat tanpa awak yang mengantar obat dan alat medis secara otomatis dalam jarak jauh. Pesawatnya harus bisa lepas landas tegak di tempat sempit, tapi tetap hemat energi saat terbang jauh seperti pesawat bersayap.</span><span class="en">KRTI 2026 asks for a UAV that delivers medical supplies autonomously over a long route. The aircraft needs vertical take-off for small sites and fixed-wing efficiency for distance.</span></p>
+          </div>
+          <div class="panel">
+            <h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
               <li><span class="id">Memimpin tim dalam perakitan sistem, pengujian, dan penerbangan; membawa pesawat ke seleksi wilayah KRTI 2026 (Agustus 2026).</span><span class="en">Lead the team through system integration, testing and flight operations; took the aircraft to the KRTI 2026 regional selection (August 2026).</span></li>
               <li><span class="id">Mengatur dan mengalibrasi Pixhawk 6C: IMU, kompas, sensor kecepatan udara, remote, ESC, dan pemantauan dua baterai.</span><span class="en">Configured and calibrated the Pixhawk 6C: IMU, compass, airspeed, RC, ESCs and dual-battery monitoring.</span></li>
@@ -477,93 +951,128 @@ dialog .bar .btn{height:38px}
             </ol>
           </div>
         </div>
-        <div>
-          <div class="panel"><h4><span class="id">Spesifikasi rancangan</span><span class="en">Design figures</span></h4>
-            <div class="stats">
-              <div class="stat"><b><span class="id">±10,7 kg</span><span class="en">~10.7 kg</span></b><span>MTOW</span></div>
-              <div class="stat"><b>4 + 1</b><span><span class="id">Motor VTOL + motor dorong</span><span class="en">VTOL + cruise motors</span></span></div>
-              <div class="stat"><b>16–18 m/s</b><span><span class="id">Kecepatan terbang</span><span class="en">Cruise speed</span></span></div>
-              <div class="stat"><b><span class="id">60–75 mnt</span><span class="en">60–75 min</span></b><span><span class="id">Target lama terbang</span><span class="en">Target endurance</span></span></div>
-              <div class="stat"><b>500 g</b><span><span class="id">Beban medis maksimum</span><span class="en">Max medical payload</span></span></div>
-              <div class="stat"><b>±60 km</b><span><span class="id">10 waypoint, ketinggian 115 m</span><span class="en">10 waypoints at 115 m</span></span></div>
-            </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4><span class="id">Spesifikasi rancangan</span><span class="en">Design figures</span></h4>
+            <dl class="specs">
+              <div><dt>MTOW</dt><dd><span class="id">±10,7 kg</span><span class="en">~10.7 kg</span></dd></div>
+              <div><dt><span class="id">Motor VTOL + motor dorong</span><span class="en">VTOL + cruise motors</span></dt><dd>4 + 1</dd></div>
+              <div><dt><span class="id">Kecepatan terbang</span><span class="en">Cruise speed</span></dt><dd>16–18 m/s</dd></div>
+              <div><dt><span class="id">Target lama terbang</span><span class="en">Target endurance</span></dt><dd><span class="id">60–75 mnt</span><span class="en">60–75 min</span></dd></div>
+              <div><dt><span class="id">Beban medis maksimum</span><span class="en">Max medical payload</span></dt><dd>500 g</dd></div>
+              <div><dt><span class="id">Rute (10 waypoint, 115 m)</span><span class="en">Route (10 waypoints, 115 m)</span></dt><dd>±60 km</dd></div>
+            </dl>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>Pixhawk 6C</span><span>ArduPlane QuadPlane</span><span>Mission Planner</span><span>ExpressLRS</span><span>FPV</span><span>Edge AI vision</span></div></div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>Pixhawk 6C</span><span>ArduPlane QuadPlane</span><span>Mission Planner</span><span>ExpressLRS</span><span>FPV</span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w4"><button type="button"><img src="vtol.jpg" alt="VTOL aircraft on a runway" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Pesawat VTOL tim</span><span class="en">VTOL airframe</span></figcaption></figure>
-        <figure class="w2 tall"><button type="button"><img src="krti26-site.jpg" alt="VTOL at the regional selection" loading="lazy" width="787" height="1400"></button><figcaption><span class="id">Seleksi wilayah, Agu 2026</span><span class="en">Regional selection, Aug 2026</span></figcaption></figure>
-        <figure class="w2 tall"><button type="button"><img src="krti26-prep.jpg" alt="Pre-flight preparation" loading="lazy" width="720" height="1280"></button><figcaption><span class="id">Persiapan sebelum terbang</span><span class="en">Pre-flight preparation</span></figcaption></figure>
-        <figure class="w4"><button type="button"><img src="krti26-team.jpg" alt="Field session with the team" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Latihan lapangan bersama tim</span><span class="en">Field session with the team</span></figcaption></figure>
-        <figure class="w2 tall"><button type="button"><img src="krti26-assembly.jpg" alt="Assembling the airframe" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Perakitan di bengkel</span><span class="en">Assembly in the workshop</span></figcaption></figure>
-        <figure class="w4"><button type="button"><img src="krti26-test.jpg" alt="VTOL before a test flight" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Sebelum uji terbang</span><span class="en">Before a test flight</span></figcaption></figure>
+        <figure class="c4"><button type="button"><img src="vtol.jpg" alt="VTOL aircraft on a runway" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Pesawat VTOL tim</span><span class="en">VTOL airframe</span></figcaption></figure>
+        <figure class="c2 tall half"><button type="button"><img src="krti26-site.jpg" alt="VTOL at the regional selection" loading="lazy" width="787" height="1400"></button><figcaption><span class="id">Seleksi wilayah, Agu 2026</span><span class="en">Regional selection, Aug 2026</span></figcaption></figure>
+        <figure class="c2 tall half"><button type="button"><img src="krti26-prep.jpg" alt="Pre-flight preparation" loading="lazy" width="720" height="1280"></button><figcaption><span class="id">Persiapan sebelum terbang</span><span class="en">Pre-flight preparation</span></figcaption></figure>
+        <figure class="c4"><button type="button"><img src="krti26-team.jpg" alt="Field session with the team" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Latihan lapangan bersama tim</span><span class="en">Field session with the team</span></figcaption></figure>
+        <figure class="c2 tall"><button type="button"><img src="krti26-assembly.jpg" alt="Assembling the airframe" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Perakitan di bengkel</span><span class="en">Assembly in the workshop</span></figcaption></figure>
+        <figure class="c4"><button type="button"><img src="krti26-test.jpg" alt="VTOL before a test flight" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Sebelum uji terbang</span><span class="en">Before a test flight</span></figcaption></figure>
       </div>
     </article>
 
     <h3 class="minis-title" id="uav-other"><span class="id">Proyek UAV lainnya</span><span class="en">Other UAV work</span></h3>
     <div class="minis">
-      <div class="mini"><div class="th fit"><button type="button"><img src="dodos.jpg" alt="CAD render of Drone Dodos" loading="lazy" width="560" height="449"></button></div><div><h4><span class="id">Drone Dodos Berbasis YOLO11</span><span class="en">Drone Dodos with YOLO11</span></h4><div class="m"><span class="id">Proposal PKM-KI · konsep dan CAD · 2024</span><span class="en">PKM-KI proposal · concept and CAD · 2024</span></div><p><span class="id">Rancangan drone pemanen sawit yang mengenali buah matang dengan YOLO11, dengan penjepit lipat dan pisau pemotong.</span><span class="en">Concept for a palm-fruit harvesting drone that detects ripe bunches with YOLO11 and uses a folding gripper and cutter.</span></p></div></div>
-      <div class="mini"><div class="th none"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="38" cy="10" r="6"/><circle cx="10" cy="38" r="6"/><circle cx="38" cy="38" r="6"/><path d="M14 14l6 6M34 14l-6 6M14 34l6-6M34 34l-6-6"/><rect x="19" y="19" width="10" height="10" rx="2"/></svg></div><div><h4><span class="id">Pemasangan Flight Controller Hexacopter</span><span class="en">Hexacopter Flight-Controller Retrofit</span></h4><div class="m">DJI S900 · Pixhawk 2.4.8</div><p><span class="id">Memasang Pixhawk pada drone DJI S900 dan membuat dokumentasi kabel berwarna beserta pengaturannya.</span><span class="en">Integrated a Pixhawk into a DJI S900 frame and produced colour-coded wiring and configuration documentation.</span></p></div></div>
+      <div class="mini">
+        <div class="th fit"><button type="button"><img src="dodos.jpg" alt="CAD render of Drone Dodos" loading="lazy" width="560" height="449"></button></div>
+        <div>
+          <h4><span class="id">Drone Dodos Berbasis YOLO11</span><span class="en">Drone Dodos with YOLO11</span></h4>
+          <div class="m"><span class="id">Proposal PKM-KI · konsep dan CAD · 2024</span><span class="en">PKM-KI proposal · concept and CAD · 2024</span></div>
+          <p><span class="id">Rancangan drone pemanen sawit yang mengenali buah matang dengan YOLO11, dengan penjepit lipat dan pisau pemotong.</span><span class="en">Concept for a palm-fruit harvesting drone that detects ripe bunches with YOLO11 and uses a folding gripper and cutter.</span></p>
+        </div>
+      </div>
+      <div class="mini">
+        <div class="th none" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><circle cx="38" cy="10" r="6"/><circle cx="10" cy="38" r="6"/><circle cx="38" cy="38" r="6"/><path d="M14 14l6 6M34 14l-6 6M14 34l6-6M34 34l-6-6"/><rect x="19" y="19" width="10" height="10" rx="2"/></svg></div>
+        <div>
+          <h4><span class="id">Pemasangan Flight Controller Hexacopter</span><span class="en">Hexacopter Flight-Controller Retrofit</span></h4>
+          <div class="m">DJI S900 · Pixhawk 2.4.8</div>
+          <p><span class="id">Memasang Pixhawk pada drone DJI S900 dan membuat dokumentasi kabel berwarna beserta pengaturannya.</span><span class="en">Integrated a Pixhawk into a DJI S900 frame and produced colour-coded wiring and configuration documentation.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 02 EMBEDDED ================= -->
+<section class="chapter" id="embedded">
+  <div class="wrap">
+    <div class="chapter-bar">
+      <div>
+        <div class="mono"><span class="id">02 / Embedded &amp; PCB</span><span class="en">02 / Embedded &amp; PCB</span></div>
+        <h2><span class="id">Embedded, PCB &amp; Instrumentasi</span><span class="en">Embedded, PCB &amp; Instruments</span></h2>
+        <p><span class="id">Alat ukur lingkungan dari skematik, PCB, firmware, sampai pengujian berhari-hari di lapangan.</span><span class="en">Environmental instruments from schematic, PCB and firmware to multi-day field tests.</span></p>
+      </div>
+      <ul>
+        <li><a href="#anemometer">02.1 <span class="id">Anemometer 3D</span><span class="en">Sonic Anemometer</span></a></li>
+        <li><a href="#internship">02.2 <span class="id">Anemometer KP</span><span class="en">Internship</span></a></li>
+        <li><a href="#ecoenzyme">02.3 Eco-Enzyme</a></li>
+        <li><a href="#emb-other"><span class="id">Lainnya</span><span class="en">Other</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= 02 EMBEDDED ================= -->
-<section class="chapter" id="embedded">
-  <div class="bg" style="background-image:url(sonic-pcb.jpg)"></div>
+<div class="chapter-body">
   <div class="wrap">
-    <div class="num">02</div>
-    <div>
-      <div class="mono"><span class="id">Bab 02 · Embedded</span><span class="en">Chapter 02 · Embedded</span></div>
-      <h2><span class="id">Embedded, PCB &amp; Instrumentasi</span><span class="en">Embedded, PCB &amp; Instruments</span></h2>
-      <p><span class="id">Alat ukur lingkungan dari skematik, PCB, firmware, sampai pengujian berhari-hari di lapangan.</span><span class="en">Environmental instruments from schematic, PCB and firmware to multi-day field tests.</span></p>
-      <ul><li><a href="#anemometer"><span class="id">Anemometer Ultrasonik 3D</span><span class="en">3D Sonic Anemometer</span></a></li><li><a href="#internship"><span class="id">Anemometer KP</span><span class="en">Internship Anemometer</span></a></li><li><a href="#ecoenzyme">Eco-Enzyme</a></li><li><a href="#emb-other"><span class="id">Proyek lainnya</span><span class="en">Other work</span></a></li></ul>
-    </div>
-  </div>
-</section>
-<section style="padding-top:48px">
-  <div class="wrap">
-    <article class="sheet reveal" id="anemometer">
+    <article class="sheet" id="anemometer">
       <div class="sheet-head">
         <div>
           <div class="idx mono">02.1</div>
           <h3><span class="id">Anemometer Ultrasonik 3D</span><span class="en">3D Ultrasonic Sonic Anemometer</span></h3>
           <div class="meta"><span class="id">Skripsi · Riset Bestari Saintek · Agu 2026 – sekarang</span><span class="en">Undergraduate thesis · Riset Bestari Saintek · Aug 2026 – present</span></div>
         </div>
-        <span class="badge"><span class="id">Siap diproduksi</span><span class="en">Ready for fabrication</span></span>
+        <span class="badge active"><span class="id">Dalam fabrikasi PCB (JLCPCB)</span><span class="en">PCB in fabrication (JLCPCB)</span></span>
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">Anemometer sonik buatan pabrik, seperti Campbell CSAT3, harganya mahal. Alat ini dibuat sebagai pengganti yang lebih murah untuk mengukur angin tiga arah (u, v, w) dan suhu sonik di stasiun eddy covariance.</span><span class="en">Commercial sonic anemometers such as the Campbell CSAT3 are expensive. This is a low-cost alternative that measures wind (u, v, w) and sonic temperature for eddy-covariance flux stations.</span></p></div>
-          <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">Anemometer sonik buatan pabrik, seperti Campbell CSAT3, harganya mahal. Alat ini dibuat sebagai pengganti yang lebih murah untuk mengukur angin tiga arah (u, v, w) dan suhu sonik di stasiun eddy covariance.</span><span class="en">Commercial sonic anemometers such as the Campbell CSAT3 are expensive. This is a low-cost alternative that measures wind (u, v, w) and sonic temperature for eddy-covariance flux stations.</span></p>
+          </div>
+          <div class="panel">
+            <h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
-              <li><span class="id">PCB 4 lapis di KiCad berbasis Arduino Portenta H7, dengan driver ultrasonik multi-kanal, pengukur waktu presisi, serta keluaran USB dan RS-485.</span><span class="en">4-layer carrier PCB in KiCad around an Arduino Portenta H7, with multi-channel ultrasonic drivers, precision time measurement, USB and RS-485.</span></li>
+              <li><span class="id">PCB 4 lapis di KiCad dengan Arduino Portenta H7, 6 driver ultrasonik TI TUSS4470, 3 pengukur waktu TI TDC7200, clock 16 MHz, serta keluaran USB dan RS-485.</span><span class="en">4-layer carrier PCB in KiCad around an Arduino Portenta H7 with 6× TI TUSS4470 drivers, 3× TI TDC7200, a 16 MHz clock tree, USB and RS-485.</span></li>
               <li><span class="id">81 simulasi rangkaian (ngspice) sebelum dicetak, yang membuat beberapa komponen diganti; ERC/DRC bersih, dan skrip Python buatan saya menemukan dua pin yang bentrok.</span><span class="en">81 ngspice cases before fabrication that drove BOM changes; ERC/DRC clean; a Python check that caught two hidden pin conflicts.</span></li>
-              <li><span class="id">Desain mekanik di SolidWorks dengan simulasi CFD.</span><span class="en">Mechanical design in SolidWorks with CFD.</span></li>
+              <li><span class="id">Kepala sensor dan casing di SolidWorks dengan simulasi CFD.</span><span class="en">SolidWorks sensor head and housing with CFD.</span></li>
               <li><span class="id">Program C++ yang menghitung angin 3D sebanyak 20 kali per detik.</span><span class="en">C++ firmware computing 3D wind at 20 Hz.</span></li>
             </ol>
           </div>
         </div>
-        <div>
-          <div class="panel"><h4>Status</h4>
-            <div class="stats">
-              <div class="stat"><b>4 <span class="id">lapis</span><span class="en">layers</span></b><span><span class="id">PCB, 145 × 74 mm</span><span class="en">PCB, 145 × 74 mm</span></span></div>
-              <div class="stat"><b>201</b><span><span class="id">Komponen, file produksi JLCPCB</span><span class="en">Parts, JLCPCB production files</span></span></div>
-              <div class="stat"><b>20 Hz</b><span><span class="id">Keluaran angin 3D</span><span class="en">3D wind output rate</span></span></div>
-              <div class="stat"><b>0 / 0</b><span><span class="id">Error / warning kompilasi firmware</span><span class="en">Firmware build errors / warnings</span></span></div>
-              <div class="stat wide"><b><span class="id">Berikutnya</span><span class="en">Next</span></b><span><span class="id">Perakitan, uji alat, dan kalibrasi di lapangan</span><span class="en">Bring-up and field calibration</span></span></div>
-            </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4>Status</h4>
+            <dl class="specs">
+              <div><dt><span class="id">PCB, 145 × 74 mm</span><span class="en">PCB, 145 × 74 mm</span></dt><dd><span class="id">4 lapis</span><span class="en">4 layers</span></dd></div>
+              <div><dt><span class="id">Komponen, file produksi JLCPCB</span><span class="en">Parts, JLCPCB production files</span></dt><dd>201</dd></div>
+              <div><dt><span class="id">Jalur akustik, sudut 60°</span><span class="en">Acoustic paths @ 60°</span></dt><dd><span class="id">3 × 115,47 mm</span><span class="en">3 × 115.47 mm</span></dd></div>
+              <div><dt><span class="id">Error / warning kompilasi firmware</span><span class="en">Firmware build errors / warnings</span></dt><dd>0 / 0</dd></div>
+              <div class="stack"><dt><span class="id">Berikutnya</span><span class="en">Next</span></dt><dd><span class="id">Naskah skripsi selesai · persiapan Seminar Hasil &amp; bring-up PCB</span><span class="en">Thesis manuscript completed · preparing defense &amp; PCB bring-up</span></dd></div>
+            </dl>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>KiCad</span><span>ngspice</span><span>STM32H7</span><span>C++</span><span>Python</span><span>SolidWorks</span></div></div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>KiCad</span><span>ngspice</span><span>STM32H7</span><span>C++</span><span>Python</span><span>SolidWorks</span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w6"><button type="button"><img src="sonic-pcb.jpg" alt="Top render of the 4-layer PCB" loading="lazy" width="1400" height="735" style="aspect-ratio:auto"></button><figcaption><span class="id">PCB 4 lapis, dirancang di KiCad</span><span class="en">4-layer carrier PCB, KiCad</span></figcaption></figure>
+        <figure class="c4 fit auto"><button type="button"><img src="sonic-pcb.jpg" alt="Top render of the 4-layer PCB" loading="lazy" width="1400" height="735"></button><figcaption><span class="id">PCB 4 lapis, dirancang di KiCad</span><span class="en">4-layer carrier PCB, KiCad</span></figcaption></figure>
+        <figure class="c2 fit auto"><button type="button"><img src="sonic-cfd.jpg" alt="CFD of the sensor head" loading="lazy" width="974" height="1400"></button><figcaption><span class="id">CFD kepala sensor</span><span class="en">CFD of the sensor head</span></figcaption></figure>
+        <figure class="c3 fit auto"><button type="button"><img src="sonic-housing.jpg" alt="CAD assembly of sensor head and housing" loading="lazy" width="1338" height="624"></button><figcaption><span class="id">Casing Rev 2, SolidWorks</span><span class="en">Rev 2 housing, SolidWorks</span></figcaption></figure>
+        <figure class="c3 wide"><button type="button"><img src="sonic-tower.jpg" alt="Planned tower installation" loading="lazy" width="1400" height="788"></button><figcaption><span class="id">Rencana pemasangan di menara</span><span class="en">Planned tower installation</span></figcaption></figure>
       </div>
     </article>
 
-    <article class="sheet reveal" id="internship">
+    <article class="sheet" id="internship">
       <div class="sheet-head">
         <div>
           <div class="idx mono">02.2</div>
@@ -574,8 +1083,12 @@ dialog .bar .btn{height:38px}
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">Enam sensor kecepatan udara digital Mateksys terhubung ke Arduino Portenta H7 melalui I²C multiplexer, dan datanya langsung disimpan ke Raspberry Pi.</span><span class="en">Six Mateksys digital airspeed sensors on an Arduino Portenta H7 through an I²C multiplexer, logging in real time to a Raspberry Pi.</span></p></div>
-          <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">Enam sensor kecepatan udara digital Mateksys terhubung ke Arduino Portenta H7 melalui I²C multiplexer, dan datanya langsung disimpan ke Raspberry Pi.</span><span class="en">Six Mateksys digital airspeed sensors on an Arduino Portenta H7 through an I²C multiplexer, logging in real time to a Raspberry Pi.</span></p>
+          </div>
+          <div class="panel">
+            <h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
               <li><span class="id">Mendesain dan mencetak 3D casing alat.</span><span class="en">Modelled and 3D-printed the housing.</span></li>
               <li><span class="id">Merakit dan menyolder kabel serta elektronika.</span><span class="en">Wired and soldered the electronics.</span></li>
@@ -584,24 +1097,28 @@ dialog .bar .btn{height:38px}
             </ol>
           </div>
         </div>
-        <div>
-          <div class="panel"><h4><span class="id">Hasil uji 7 hari</span><span class="en">7-day field result</span></h4>
-            <div class="stats">
-              <div class="stat"><b><span class="id">99,09%</span><span class="en">99.09%</span></b><span><span class="id">Data berhasil terekam</span><span class="en">Data-acquisition success</span></span></div>
-              <div class="stat"><b><span class="id">2.097.537</span><span class="en">2,097,537</span></b><span><span class="id">Sampel pada 7 Hz</span><span class="en">Samples at 7 Hz</span></span></div>
-            </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4><span class="id">Hasil uji 7 hari</span><span class="en">7-day field result</span></h4>
+            <dl class="specs">
+              <div><dt><span class="id">Data berhasil terekam</span><span class="en">Data-acquisition success</span></dt><dd><span class="id">99,09%</span><span class="en">99.09%</span></dd></div>
+              <div><dt><span class="id">Sampel pada 7 Hz</span><span class="en">Samples at 7 Hz</span></dt><dd><span class="id">2.097.537</span><span class="en">2,097,537</span></dd></div>
+            </dl>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>Portenta H7</span><span>I²C</span><span>Raspberry Pi</span><span>SolidWorks</span><span>CFD</span></div></div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>Portenta H7</span><span>I²C</span><span>Raspberry Pi</span><span>SolidWorks</span><span>CFD</span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w2"><button type="button"><img src="kp-field.jpg" alt="Prototype on site" loading="lazy" width="1002" height="501" style="aspect-ratio:3/4"></button><figcaption><span class="id">Prototipe terpasang di lokasi</span><span class="en">Prototype on site</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="kp-station.jpg" alt="Measurement station on site" loading="lazy" width="648" height="1153" style="aspect-ratio:3/4"></button><figcaption><span class="id">Stasiun pengukuran</span><span class="en">Measurement station</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="kp-cfd.jpg" alt="CFD streamlines around the housing" loading="lazy" width="971" height="557" style="aspect-ratio:3/4;object-position:68% 50%"></button><figcaption><span class="id">Simulasi CFD di sekitar casing</span><span class="en">CFD around the housing</span></figcaption></figure>
+        <figure class="c2"><button type="button"><img src="kp-field.jpg" alt="Prototype on site" loading="lazy" width="1002" height="501"></button><figcaption><span class="id">Prototipe terpasang di lokasi</span><span class="en">Prototype on site</span></figcaption></figure>
+        <figure class="c2 tall half"><button type="button"><img src="kp-station.jpg" alt="Measurement station on site" loading="lazy" width="648" height="1153"></button><figcaption><span class="id">Stasiun pengukuran</span><span class="en">Measurement station</span></figcaption></figure>
+        <figure class="c2 half"><button type="button"><img src="kp-cfd.jpg" alt="CFD streamlines around the housing" loading="lazy" width="971" height="557" style="object-position:68% 50%"></button><figcaption><span class="id">Simulasi CFD di sekitar casing</span><span class="en">CFD around the housing</span></figcaption></figure>
       </div>
     </article>
 
-    <article class="sheet reveal" id="ecoenzyme">
+    <article class="sheet" id="ecoenzyme">
       <div class="sheet-head">
         <div>
           <div class="idx mono">02.3</div>
@@ -612,50 +1129,74 @@ dialog .bar .btn{height:38px}
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">Alat untuk memantau fermentasi eco-enzyme. ESP32 membaca kadar gas, alkohol, pH, suhu, zat terlarut, dan tekanan, menyimpan nilai kalibrasi di memori, lalu mengirim hasilnya ke HP lewat Bluetooth.</span><span class="en">A sensor node that tracks eco-enzyme fermentation. An ESP32 reads gas, alcohol, pH, temperature, dissolved solids and pressure, stores calibration values in flash, and streams readings to a phone over Bluetooth.</span></p></div>
-        </div>
-        <div>
-          <div class="panel"><h4><span class="id">Spesifikasi</span><span class="en">Specs</span></h4>
-            <div class="stats">
-              <div class="stat wide"><b>6 sensor</b><span>MQ-135, MQ-3, pH, DS18B20, TDS, <span class="id">tekanan</span><span class="en">pressure</span></span></div>
-              <div class="stat"><b><span class="id">2 titik</span><span class="en">2-point</span></b><span><span class="id">Kalibrasi pH 4,01 / 6,86</span><span class="en">pH calibration 4.01 / 6.86</span></span></div>
-              <div class="stat"><b>Bluetooth</b><span><span class="id">Keluaran serial ke HP</span><span class="en">Serial output to phone</span></span></div>
-            </div>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">Alat untuk memantau fermentasi eco-enzyme. ESP32 membaca kadar gas, alkohol, pH, suhu, zat terlarut, dan tekanan, menyimpan nilai kalibrasi di memori, lalu mengirim hasilnya ke HP lewat Bluetooth.</span><span class="en">A sensor node that tracks eco-enzyme fermentation. An ESP32 reads gas, alcohol, pH, temperature, dissolved solids and pressure, stores calibration values in flash, and streams readings to a phone over Bluetooth.</span></p>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>ESP32</span><span>Arduino C++</span><span><span class="id">Kalibrasi sensor</span><span class="en">Sensor calibration</span></span></div></div>
+        </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4><span class="id">Spesifikasi</span><span class="en">Specs</span></h4>
+            <dl class="specs">
+              <div class="stack"><dt><span class="id">6 sensor</span><span class="en">6 sensors</span></dt><dd>MQ-135, MQ-3, pH, DS18B20, TDS, <span class="id">tekanan</span><span class="en">pressure</span></dd></div>
+              <div><dt><span class="id">Kalibrasi pH 4,01 / 6,86</span><span class="en">pH calibration 4.01 / 6.86</span></dt><dd><span class="id">2 titik</span><span class="en">2-point</span></dd></div>
+              <div><dt><span class="id">Keluaran serial ke HP</span><span class="en">Serial output to phone</span></dt><dd>Bluetooth</dd></div>
+            </dl>
+          </div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>ESP32</span><span>Arduino C++</span><span><span class="id">Kalibrasi sensor</span><span class="en">Sensor calibration</span></span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w2 tall"><button type="button"><img src="eco-setup.jpg" alt="Fermentation containers with sensors" loading="lazy" width="960" height="1280"></button><figcaption><span class="id">Rangkaian alat di laboratorium</span><span class="en">Monitoring setup in the lab</span></figcaption></figure>
-        <figure class="w2 tall"><button type="button"><img src="eco-box.jpg" alt="ESP32 wiring inside the enclosure" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Rangkaian sensor di dalam kotak</span><span class="en">Sensor node in its enclosure</span></figcaption></figure>
-        <figure class="w2 tall"><button type="button"><img src="eco-calib.jpg" alt="pH calibration" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Kalibrasi pH dengan larutan buffer</span><span class="en">pH calibration with buffer solution</span></figcaption></figure>
+        <figure class="c2 tall half"><button type="button"><img src="eco-setup.jpg" alt="Fermentation containers with sensors" loading="lazy" width="960" height="1280"></button><figcaption><span class="id">Rangkaian alat di laboratorium</span><span class="en">Monitoring setup in the lab</span></figcaption></figure>
+        <figure class="c2 tall half"><button type="button"><img src="eco-box.jpg" alt="ESP32 wiring inside the enclosure" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Rangkaian sensor di dalam kotak</span><span class="en">Sensor node in its enclosure</span></figcaption></figure>
+        <figure class="c2 tall"><button type="button"><img src="eco-calib.jpg" alt="pH calibration" loading="lazy" width="1050" height="1400"></button><figcaption><span class="id">Kalibrasi pH dengan larutan buffer</span><span class="en">pH calibration with buffer solution</span></figcaption></figure>
       </div>
     </article>
 
     <h3 class="minis-title" id="emb-other"><span class="id">Proyek embedded lainnya</span><span class="en">Other embedded work</span></h3>
     <div class="minis">
-      <div class="mini"><div class="th fit"><button type="button"><img src="serogan-sch.jpg" alt="SeroGan closed-chamber schematic" loading="lazy" width="1200" height="675"></button></div><div><h4>SeroGan</h4><div class="m"><span class="id">Open Innovation, Bumitama Gunajaya Agro 2025 · anggota tim</span><span class="en">Open Innovation, Bumitama Gunajaya Agro 2025 · team member</span></div><p><span class="id">Sistem IoT closed chamber untuk mendeteksi Ganoderma lebih awal di kebun sawit: CO₂, CH₄, kelembapan dan suhu tanah, suhu dan kelembapan udara, serta pH tanah. Bagian saya: integrasi sensor, hardware, dan pengambilan data.</span><span class="en">Closed-chamber IoT system for early Ganoderma detection in oil palm: CO₂, CH₄, soil moisture and temperature, air temperature, humidity and soil pH. I worked on sensor integration, hardware and data acquisition.</span></p></div></div>
-      <div class="mini"><div class="th"><button type="button"><img src="telem-pcb.jpg" alt="Assembled telemetry board" loading="lazy" width="750" height="1000"></button></div><div><h4><span class="id">Board Telemetri UAV</span><span class="en">UAV Telemetry Board</span></h4><div class="m"><span class="id">Praktikum Sistem Komunikasi · ESP32 + LoRa SX1268, 433 MHz</span><span class="en">Communication Systems practicum · ESP32 + LoRa SX1268, 433 MHz</span></div><p><span class="id">Menyolder komponen ke PCB dan menguji board yang sudah dirakit untuk dipakai di praktikum.</span><span class="en">Soldered the components onto the PCB and tested the assembled boards used in the practicum.</span></p></div></div>
+      <div class="mini">
+        <div class="th fit"><button type="button"><img src="serogan-sch.jpg" alt="SeroGan closed-chamber schematic" loading="lazy" width="1200" height="675"></button></div>
+        <div>
+          <h4>SeroGan</h4>
+          <div class="m"><span class="id">Open Innovation, Bumitama Gunajaya Agro 2025 · anggota tim</span><span class="en">Open Innovation, Bumitama Gunajaya Agro 2025 · team member</span></div>
+          <p><span class="id">Sistem IoT closed chamber untuk mendeteksi Ganoderma lebih awal di kebun sawit: CO₂, CH₄, kelembapan dan suhu tanah, suhu dan kelembapan udara, serta pH tanah. Bagian saya: integrasi sensor, hardware, dan pengambilan data.</span><span class="en">Closed-chamber IoT system for early Ganoderma detection in oil palm: CO₂, CH₄, soil moisture and temperature, air temperature, humidity and soil pH. I worked on sensor integration, hardware and data acquisition.</span></p>
+        </div>
+      </div>
+      <div class="mini">
+        <div class="th"><button type="button"><img src="telem-pcb.jpg" alt="Assembled telemetry board" loading="lazy" width="750" height="1000"></button></div>
+        <div>
+          <h4><span class="id">Board Telemetri UAV</span><span class="en">UAV Telemetry Board</span></h4>
+          <div class="m"><span class="id">Praktikum Sistem Komunikasi · ESP32 + LoRa SX1268, 433 MHz</span><span class="en">Communication Systems practicum · ESP32 + LoRa SX1268, 433 MHz</span></div>
+          <p><span class="id">Menyolder komponen ke PCB dan menguji board yang sudah dirakit untuk dipakai di praktikum.</span><span class="en">Soldered the components onto the PCB and tested the assembled boards used in the practicum.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 03 MAPPING ================= -->
+<section class="chapter" id="mapping">
+  <div class="wrap">
+    <div class="chapter-bar">
+      <div>
+        <div class="mono"><span class="id">03 / Pemetaan Drone</span><span class="en">03 / Drone Mapping</span></div>
+        <h2><span class="id">Pemetaan Drone</span><span class="en">Drone Mapping</span></h2>
+        <p><span class="id">Dari perencanaan terbang, ribuan foto udara, sampai peta dan analisis yang bisa dipakai untuk riset.</span><span class="en">From flight planning and thousands of aerial photos to maps and analysis that research can use.</span></p>
+      </div>
+      <ul>
+        <li><a href="#mangrove">03.1 <span class="id">Mangrove Petengoran</span><span class="en">Petengoran Mangrove</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= 03 MAPPING ================= -->
-<section class="chapter" id="mapping">
-  <div class="bg" style="background-image:url(canopy.jpg)"></div>
+<div class="chapter-body">
   <div class="wrap">
-    <div class="num">03</div>
-    <div>
-      <div class="mono"><span class="id">Bab 03 · Pemetaan</span><span class="en">Chapter 03 · Mapping</span></div>
-      <h2><span class="id">Pemetaan Drone</span><span class="en">Drone Mapping</span></h2>
-      <p><span class="id">Dari perencanaan terbang, ribuan foto udara, sampai peta dan analisis yang bisa dipakai untuk riset.</span><span class="en">From flight planning and thousands of aerial photos to maps and analysis that research can use.</span></p>
-      <ul><li><a href="#mangrove"><span class="id">Mangrove Petengoran</span><span class="en">Petengoran Mangrove</span></a></li></ul>
-    </div>
-  </div>
-</section>
-<section style="padding-top:48px">
-  <div class="wrap">
-    <article class="sheet reveal" id="mangrove">
+    <article class="sheet" id="mangrove">
       <div class="sheet-head">
         <div>
           <div class="idx mono">03.1</div>
@@ -666,8 +1207,12 @@ dialog .bar .btn{height:38px}
       </div>
       <div class="sheet-body">
         <div class="col-l">
-          <div class="panel"><h4>Overview</h4><p><span class="id">Living Lab Petengoran membutuhkan data awal sebaran mangrove untuk pemantauan ke depan. Tantangannya, dari udara kanopi yang rapat dan permukaan air terlihat mirip di banyak foto, sehingga software sulit menyambungkan foto satu dengan yang lain.</span><span class="en">The Petengoran Living Lab needed a baseline of mangrove cover for future monitoring. From the air, dense canopy and open water look alike in many photos, so the software struggles to stitch the images together.</span></p></div>
-          <div class="panel"><h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
+          <div class="panel">
+            <h4>Overview</h4>
+            <p><span class="id">Living Lab Petengoran membutuhkan data awal sebaran mangrove untuk pemantauan ke depan. Tantangannya, dari udara kanopi yang rapat dan permukaan air terlihat mirip di banyak foto, sehingga software sulit menyambungkan foto satu dengan yang lain.</span><span class="en">The Petengoran Living Lab needed a baseline of mangrove cover for future monitoring. From the air, dense canopy and open water look alike in many photos, so the software struggles to stitch the images together.</span></p>
+          </div>
+          <div class="panel">
+            <h4><span class="id">Lingkup kerja</span><span class="en">Scope of work</span></h4>
             <ol class="steps">
               <li><span class="id">Mengambil sekitar 1.900 foto udara dalam dua hari dan menyusunnya menjadi ortomosaik lima zona, resolusi sekitar 1,5 cm per piksel.</span><span class="en">Captured about 1,900 aerial photos over two days and built a five-zone orthomosaic at roughly 1.5 cm per pixel.</span></li>
               <li><span class="id">Klasifikasi tutupan lahan dengan Random Forest (80 pohon, 12 fitur) ke lima kelas: mangrove, vegetasi darat, air, lumpur/pasir, serta tanggul/jalan/bangunan.</span><span class="en">Classified land cover with Random Forest (80 trees, 12 features) into five classes: mangrove, inland vegetation, water, mud/sand, and embankments/roads/buildings.</span></li>
@@ -676,128 +1221,268 @@ dialog .bar .btn{height:38px}
             </ol>
           </div>
         </div>
-        <div>
-          <div class="panel"><h4><span class="id">Hasil</span><span class="en">Results</span></h4>
-            <div class="stats">
-              <div class="stat"><b><span class="id">72,47 ha</span><span class="en">72.47 ha</span></b><span><span class="id">Luas area kajian, 5 zona</span><span class="en">Study area, 5 zones</span></span></div>
-              <div class="stat"><b><span class="id">23,12 ha</span><span class="en">23.12 ha</span></b><span><span class="id">Total luas mangrove</span><span class="en">Total mangrove area</span></span></div>
-              <div class="stat"><b>79%</b><span><span class="id">Tajuk Zona 2, terluas (10,07 ha)</span><span class="en">Canopy, Zone 2 (largest, 10.07 ha)</span></span></div>
-              <div class="stat"><b>51–61%</b><span><span class="id">Tajuk Zona 1, 3, 4, 5</span><span class="en">Canopy, Zones 1, 3, 4, 5</span></span></div>
-            </div>
+        <div class="col-r">
+          <div class="panel">
+            <h4><span class="id">Hasil</span><span class="en">Results</span></h4>
+            <dl class="specs">
+              <div><dt><span class="id">Luas area kajian, 5 zona</span><span class="en">Study area, 5 zones</span></dt><dd><span class="id">72,47 ha</span><span class="en">72.47 ha</span></dd></div>
+              <div><dt><span class="id">Total luas mangrove</span><span class="en">Total mangrove area</span></dt><dd><span class="id">23,12 ha</span><span class="en">23.12 ha</span></dd></div>
+              <div><dt><span class="id">Tajuk Zona 2 (terluas, 10,07 ha)</span><span class="en">Canopy, Zone 2 (largest, 10.07 ha)</span></dt><dd>79%</dd></div>
+              <div><dt><span class="id">Tajuk Zona 1, 3, 4, 5</span><span class="en">Canopy, Zones 1, 3, 4, 5</span></dt><dd>51–61%</dd></div>
+            </dl>
           </div>
-          <div class="panel"><h4>Tools</h4><div class="tools"><span>DJI Phantom 4 Pro</span><span>WebODM</span><span>Agisoft Metashape</span><span>QGIS</span><span>Python</span><span>Random Forest</span></div></div>
+          <div class="panel">
+            <h4>Tools</h4>
+            <div class="tools"><span>DJI Phantom 4 Pro</span><span>WebODM</span><span>Agisoft Metashape</span><span>QGIS</span><span>Python</span><span>Random Forest</span></div>
+          </div>
         </div>
       </div>
       <div class="media">
-        <figure class="w2 fit"><button type="button"><img src="ortho-full.jpg" alt="Full orthomosaic, five zones" loading="lazy" width="860" height="1400" style="aspect-ratio:5/8"></button><figcaption><span class="id">Ortomosaik lima zona</span><span class="en">Orthomosaic, five zones</span></figcaption></figure>
-        <figure class="w2 fit"><button type="button"><img src="map-class.jpg" alt="Land-cover classification map" loading="lazy" width="874" height="1400" style="aspect-ratio:5/8"></button><figcaption><span class="id">Klasifikasi tutupan lahan</span><span class="en">Land-cover classification</span></figcaption></figure>
-        <figure class="w2 fit"><button type="button"><img src="map-density.jpg" alt="Canopy density map" loading="lazy" width="874" height="1400" style="aspect-ratio:5/8"></button><figcaption><span class="id">Kerapatan tajuk 10 × 10 m</span><span class="en">Canopy density, 10 × 10 m</span></figcaption></figure>
-        <figure class="w6 fit"><button type="button"><img src="map-indices.jpg" alt="Four RGB vegetation indices" loading="lazy" width="1400" height="642" style="aspect-ratio:auto"></button><figcaption><span class="id">Indeks kehijauan RGB: VARI, ExG, GLI, TGI</span><span class="en">RGB vegetation indices: VARI, ExG, GLI, TGI</span></figcaption></figure>
-        <figure class="w6 fit"><button type="button"><img src="map-charts.jpg" alt="Land-cover composition and canopy density per zone" loading="lazy" width="1400" height="491" style="aspect-ratio:auto"></button><figcaption><span class="id">Komposisi tutupan lahan dan kerapatan tajuk per zona</span><span class="en">Land-cover composition and canopy density per zone</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="fieldops.jpg" alt="Field flight" loading="lazy" width="1400" height="933"></button><figcaption><span class="id">Penerbangan di lapangan</span><span class="en">Field flight</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="canopy.jpg" alt="Nadir photo of mangrove canopy" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Foto kanopi dari atas</span><span class="en">Nadir frame of the canopy</span></figcaption></figure>
-        <figure class="w2"><button type="button"><img src="livinglab.jpg" alt="Living Lab Petengoran site" loading="lazy" width="1400" height="933"></button><figcaption><span class="id">Lokasi Living Lab Petengoran</span><span class="en">Living Lab Petengoran site</span></figcaption></figure>
+        <figure class="c2 fit auto"><button type="button"><img src="ortho-full.jpg" alt="Full orthomosaic, five zones" loading="lazy" width="860" height="1400"></button><figcaption><span class="id">Ortomosaik lima zona</span><span class="en">Orthomosaic, five zones</span></figcaption></figure>
+        <figure class="c2 fit auto"><button type="button"><img src="map-class.jpg" alt="Land-cover classification map" loading="lazy" width="874" height="1400"></button><figcaption><span class="id">Klasifikasi tutupan lahan</span><span class="en">Land-cover classification</span></figcaption></figure>
+        <figure class="c2 fit auto"><button type="button"><img src="map-density.jpg" alt="Canopy density map" loading="lazy" width="874" height="1400"></button><figcaption><span class="id">Kerapatan tajuk 10 × 10 m</span><span class="en">Canopy density, 10 × 10 m</span></figcaption></figure>
+        <figure class="c6 fit auto"><button type="button"><img src="map-indices.jpg" alt="Four RGB vegetation indices" loading="lazy" width="1400" height="642"></button><figcaption><span class="id">Indeks kehijauan RGB: VARI, ExG, GLI, TGI</span><span class="en">RGB vegetation indices: VARI, ExG, GLI, TGI</span></figcaption></figure>
+        <figure class="c6 fit auto"><button type="button"><img src="map-charts.jpg" alt="Land-cover composition and canopy density per zone" loading="lazy" width="1400" height="491"></button><figcaption><span class="id">Komposisi tutupan lahan dan kerapatan tajuk per zona</span><span class="en">Land-cover composition and canopy density per zone</span></figcaption></figure>
+        <figure class="c2"><button type="button"><img src="fieldops.jpg" alt="Field flight" loading="lazy" width="1400" height="933"></button><figcaption><span class="id">Penerbangan di lapangan</span><span class="en">Field flight</span></figcaption></figure>
+        <figure class="c2 half"><button type="button"><img src="canopy.jpg" alt="Nadir photo of mangrove canopy" loading="lazy" width="1400" height="1050"></button><figcaption><span class="id">Foto kanopi dari atas</span><span class="en">Nadir frame of the canopy</span></figcaption></figure>
+        <figure class="c2 half"><button type="button"><img src="livinglab.jpg" alt="Living Lab Petengoran site" loading="lazy" width="1400" height="933"></button><figcaption><span class="id">Lokasi Living Lab Petengoran</span><span class="en">Living Lab Petengoran site</span></figcaption></figure>
       </div>
     </article>
   </div>
-</section>
+</div>
 
 <!-- ================= 04 EXPERIENCE ================= -->
 <section class="chapter" id="experience">
-  <div class="bg" style="background-image:url(kidn.jpg)"></div>
   <div class="wrap">
-    <div class="num">04</div>
-    <div>
-      <div class="mono"><span class="id">Bab 04 · Pengalaman</span><span class="en">Chapter 04 · Experience</span></div>
-      <h2><span class="id">Pengalaman &amp; Prestasi</span><span class="en">Experience &amp; Awards</span></h2>
-      <p><span class="id">Pekerjaan, riset, organisasi, penghargaan, dan sertifikasi.</span><span class="en">Work, research, organisations, awards and certifications.</span></p>
-      <ul><li><a href="#work"><span class="id">Pengalaman kerja &amp; riset</span><span class="en">Work &amp; research</span></a></li><li><a href="#awards"><span class="id">Penghargaan</span><span class="en">Awards</span></a></li><li><a href="#certs"><span class="id">Sertifikasi</span><span class="en">Certifications</span></a></li></ul>
+    <div class="chapter-bar">
+      <div>
+        <div class="mono"><span class="id">04 / Pengalaman</span><span class="en">04 / Experience</span></div>
+        <h2><span class="id">Pengalaman &amp; Prestasi</span><span class="en">Experience &amp; Awards</span></h2>
+        <p><span class="id">Pekerjaan, riset, organisasi, penghargaan, dan sertifikasi.</span><span class="en">Work, research, organisations, awards and certifications.</span></p>
+      </div>
+      <ul>
+        <li><a href="#work">04.1 <span class="id">Kerja &amp; riset</span><span class="en">Work</span></a></li>
+        <li><a href="#awards">04.2 <span class="id">Penghargaan</span><span class="en">Awards</span></a></li>
+        <li><a href="#certs">04.3 <span class="id">Sertifikasi</span><span class="en">Certs</span></a></li>
+      </ul>
     </div>
   </div>
 </section>
-<section style="padding-top:48px" id="work">
+
+<div class="chapter-body">
   <div class="wrap">
-    <div class="label mono"><span class="id">04.1 · Kerja &amp; riset</span><span class="en">04.1 · Work &amp; research</span></div>
-    <h2 class="h2"><span class="id">Pekerjaan, riset, dan tim</span><span class="en">Work, research and teams</span></h2>
-    <ol class="tl">
-      <li class="now"><div class="job"><div class="when">Jun 2024 – <span class="id">sekarang</span><span class="en">present</span><em><span class="id">Aktif</span><span class="en">Current</span></em></div><h3>UAV Engineer</h3><div class="org">PT Drone Nirwana Bentala (DRONILA), Lampung</div><ul><li><span class="id">Merancang, merakit, dan menguji terbang drone multirotor, fixed-wing, dan VTOL.</span><span class="en">Design, build and flight-test multicopter, fixed-wing and VTOL fixed-wing platforms.</span></li><li><span class="id">Memasang dan memperbaiki kelistrikan, motor, dan flight controller saat uji darat maupun uji terbang.</span><span class="en">Integrate and troubleshoot electronics, propulsion and flight control during ground and flight tests.</span></li><li><span class="id">Merencanakan dan menerbangkan misi pemetaan, lalu mengolah foto menjadi ortofoto dan model ketinggian.</span><span class="en">Plan and fly aerial mapping missions, then process imagery into orthomosaics and elevation models.</span></li></ul></div></li>
-      <li class="now"><div class="job"><div class="when"><span class="id">Agu</span><span class="en">Aug</span> 2026 – <span class="id">sekarang</span><span class="en">present</span><em><span class="id">Aktif</span><span class="en">Current</span></em></div><h3><span class="id">Mahasiswa Peneliti, Riset Bestari Saintek</span><span class="en">Student Researcher, Riset Bestari Saintek</span></h3><div class="org"><span class="id">Universitas Lampung · didanai LPDP · Pesawaran</span><span class="en">Universitas Lampung · LPDP-funded · Pesawaran</span></div><ul><li><span class="id">Living Lab untuk ketahanan iklim, ekonomi biru, dan pemberdayaan masyarakat pesisir berbasis IoT.</span><span class="en">Living Lab for Climate Resilience, Blue Economy Exploration and IoT-Based Coastal Community Empowerment.</span></li><li><span class="id">Mengembangkan anemometer ultrasonik 3D: PCB 4 lapis, firmware Portenta H7, dan casing cetak 3D.</span><span class="en">Developing the 3D ultrasonic anemometer: 4-layer PCB, Portenta H7 firmware and 3D-printed housing.</span></li><li><span class="id">Memetakan mangrove Petengoran dengan drone sebagai data awal kondisi lokasi.</span><span class="en">Drone mapping of the Petengoran mangrove for the site's ecological baseline.</span></li></ul></div></li>
-      <li class="now"><div class="job"><div class="when">Mar 2024 – <span class="id">sekarang</span><span class="en">present</span><em><span class="id">Aktif</span><span class="en">Current</span></em></div><h3><span class="id">Anggota Tim UAV, Divisi LELA</span><span class="en">UAV Team Member, LELA Division</span></h3><div class="org">Unila Robotika &amp; Otomasi (URO)</div><ul><li><span class="id">Juara 2 KRTI 2024: menemukan dan memperbaiki masalah kelistrikan flight controller selama persiapan dan lomba.</span><span class="en">KRTI 2024 runner-up: diagnosed and resolved flight-control electrical issues during preparation and competition.</span></li><li><span class="id">Ketua tim GADJAH URO-01 di KRTI 2026: pesawat VTOL untuk logistik medis otomatis, ikut seleksi wilayah Agustus 2026.</span><span class="en">Team leader of GADJAH URO-01 at KRTI 2026: VTOL-plane glider for autonomous medical logistics, regional selection in August 2026.</span></li></ul></div></li>
-      <li class="now"><div class="job"><div class="when"><span class="id">Agu</span><span class="en">Aug</span> 2024 – <span class="id">sekarang</span><span class="en">present</span><em><span class="id">Aktif</span><span class="en">Current</span></em></div><h3><span class="id">Peneliti, Tim ECS (Eddy Covariance System)</span><span class="en">Researcher, ECS (Eddy Covariance System) Team</span></h3><div class="org">Universitas Lampung</div><ul><li><span class="id">Mengembangkan alat ukur murah untuk pertukaran karbon dan gas rumah kaca antara tanah dan udara.</span><span class="en">Developing low-cost instruments that measure carbon and greenhouse-gas exchange between land and atmosphere.</span></li><li><span class="id">Memasang gas analyzer dengan sensor CO₂, CH₄, tekanan, dan suhu.</span><span class="en">Implemented a gas analyzer with CO₂, CH₄, pressure and temperature sensors.</span></li></ul></div></li>
-      <li class="now"><div class="job"><div class="when">Jan 2025 – <span class="id">sekarang</span><span class="en">present</span><em><span class="id">Aktif</span><span class="en">Current</span></em></div><h3><span class="id">Asisten Laboratorium Telekomunikasi &amp; Informasi</span><span class="en">Telecommunication &amp; Information Lab Assistant</span></h3><div class="org">Universitas Lampung · <span class="id">paruh waktu</span><span class="en">part-time</span></div><ul><li><span class="id">Membantu praktikum Dasar dan Jaringan Telekomunikasi, Jaringan Nirkabel, dan Sistem Komunikasi.</span><span class="en">Assist practicums in Telecommunication Fundamentals &amp; Networks, Wireless Networks and Communication Systems.</span></li><li><span class="id">Merakit dan menguji board telemetri ESP32 + LoRa SX1268 untuk praktikum Sistem Komunikasi.</span><span class="en">Assembled and tested ESP32 + LoRa SX1268 telemetry boards for the Communication Systems practicum.</span></li></ul></div></li>
-      <li><div class="job"><div class="when">Jan – Feb 2026</div><h3><span class="id">Kerja Praktik</span><span class="en">Engineering Intern</span></h3><div class="org">PT Diffana Vira Powerindo, Cilegon</div><ul><li><span class="id">Membuat dan menguji anemometer 3D dengan enam sensor untuk fluks karbon; selama uji 7 hari, 99,09% data berhasil terekam.</span><span class="en">Built and field-tested a six-sensor 3D anemometer for carbon-flux measurement; 99.09% data-acquisition success over a 7-day run.</span></li></ul></div></li>
-      <li><div class="job"><div class="when"><span class="id">Agu</span><span class="en">Aug</span> 2025 – Jan 2026</div><h3><span class="id">Program Front-End &amp; Back-End dengan AI</span><span class="en">Front-End &amp; Back-End with AI Cohort</span></h3><div class="org"><span class="id">Asah dari Dicoding × Accenture</span><span class="en">Asah led by Dicoding × Accenture</span></div><ul><li><span class="id">Menyelesaikan materi pemrograman, Git/GitHub, web, dan JavaScript plus kelas mentor; tugas direvisi lewat review kode sampai lolos.</span><span class="en">Completed programming, Git/GitHub, web and JavaScript tracks plus instructor-led training; iterated on submissions through code review.</span></li></ul></div></li>
+    <div id="work" class="subhead"><span class="id">04.1 · Kerja &amp; riset</span><span class="en">04.1 · Work &amp; research</span></div>
+    <ol class="xp-list">
+      <li>
+        <div class="xp-date"><span>Jun 2024 – <span class="id">sekarang</span><span class="en">present</span></span><span class="tag-now"><span class="id">Aktif</span><span class="en">Current</span></span></div>
+        <div class="xp-body">
+          <h3>UAV Engineer</h3>
+          <div class="org xp-org">PT Drone Nirwana Bentala (DRONILA), Lampung</div>
+          <ul>
+            <li><span class="id">Merancang, merakit, dan menguji terbang drone multirotor, fixed-wing, dan VTOL.</span><span class="en">Design, build and flight-test multicopter, fixed-wing and VTOL fixed-wing platforms.</span></li>
+            <li><span class="id">Memasang dan memperbaiki kelistrikan, motor, dan flight controller saat uji darat maupun uji terbang.</span><span class="en">Integrate and troubleshoot electronics, propulsion and flight control during ground and flight tests.</span></li>
+            <li><span class="id">Merencanakan dan menerbangkan misi pemetaan, lalu mengolah foto menjadi ortofoto dan model ketinggian.</span><span class="en">Plan and fly aerial mapping missions, then process imagery into orthomosaics and elevation models.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span><span class="id">Agu</span><span class="en">Aug</span> 2026 – <span class="id">sekarang</span><span class="en">present</span></span><span class="tag-now"><span class="id">Aktif</span><span class="en">Current</span></span></div>
+        <div class="xp-body">
+          <h3><span class="id">Mahasiswa Peneliti, Riset Bestari Saintek</span><span class="en">Student Researcher, Riset Bestari Saintek</span></h3>
+          <div class="org xp-org"><span class="id">Universitas Lampung · didanai LPDP · Pesawaran</span><span class="en">Universitas Lampung · LPDP-funded · Pesawaran</span></div>
+          <ul>
+            <li><span class="id">Living Lab untuk ketahanan iklim, ekonomi biru, dan pemberdayaan masyarakat pesisir berbasis IoT.</span><span class="en">Living Lab for Climate Resilience, Blue Economy Exploration and IoT-Based Coastal Community Empowerment.</span></li>
+            <li><span class="id">Mengembangkan anemometer ultrasonik 3D: PCB 4 lapis, firmware Portenta H7, dan casing cetak 3D.</span><span class="en">Developing the 3D ultrasonic anemometer: 4-layer PCB, Portenta H7 firmware and 3D-printed housing.</span></li>
+            <li><span class="id">Memetakan mangrove Petengoran dengan drone sebagai data awal kondisi lokasi.</span><span class="en">Drone mapping of the Petengoran mangrove for the site's ecological baseline.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span>Jan 2025 – <span class="id">sekarang</span><span class="en">present</span></span><span class="tag-now"><span class="id">Aktif</span><span class="en">Current</span></span></div>
+        <div class="xp-body">
+          <h3><span class="id">Asisten Laboratorium Telekomunikasi &amp; Informasi</span><span class="en">Telecommunication &amp; Information Lab Assistant</span></h3>
+          <div class="org xp-org">Universitas Lampung · <span class="id">paruh waktu</span><span class="en">part-time</span></div>
+          <ul>
+            <li><span class="id">Membantu praktikum Dasar dan Jaringan Telekomunikasi, Jaringan Nirkabel, dan Sistem Komunikasi.</span><span class="en">Assist practicums in Telecommunication Fundamentals &amp; Networks, Wireless Networks and Communication Systems.</span></li>
+            <li><span class="id">Merakit dan menguji board telemetri ESP32 + LoRa SX1268 untuk praktikum Sistem Komunikasi.</span><span class="en">Assembled and tested ESP32 + LoRa SX1268 telemetry boards for the Communication Systems practicum.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span><span class="id">Agu</span><span class="en">Aug</span> 2024 – <span class="id">sekarang</span><span class="en">present</span></span><span class="tag-now"><span class="id">Aktif</span><span class="en">Current</span></span></div>
+        <div class="xp-body">
+          <h3><span class="id">Peneliti, Tim ECS (Eddy Covariance System)</span><span class="en">Researcher, ECS (Eddy Covariance System) Team</span></h3>
+          <div class="org xp-org">Universitas Lampung</div>
+          <ul>
+            <li><span class="id">Mengembangkan alat ukur murah untuk pertukaran karbon dan gas rumah kaca antara tanah dan udara.</span><span class="en">Developing low-cost instruments that measure carbon and greenhouse-gas exchange between land and atmosphere.</span></li>
+            <li><span class="id">Memasang gas analyzer dengan sensor CO₂, CH₄, tekanan, dan suhu.</span><span class="en">Implemented a gas analyzer with CO₂, CH₄, pressure and temperature sensors.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span>Mar 2024 – <span class="id">sekarang</span><span class="en">present</span></span><span class="tag-now"><span class="id">Aktif</span><span class="en">Current</span></span></div>
+        <div class="xp-body">
+          <h3><span class="id">Anggota Tim UAV, Divisi LELA</span><span class="en">UAV Team Member, LELA Division</span></h3>
+          <div class="org xp-org">Unila Robotika &amp; Otomasi (URO)</div>
+          <ul>
+            <li><span class="id">Juara 2 KRTI 2024: menemukan dan memperbaiki masalah kelistrikan flight controller selama persiapan dan lomba.</span><span class="en">KRTI 2024 runner-up: diagnosed and resolved flight-control electrical issues during preparation and competition.</span></li>
+            <li><span class="id">Ketua tim GADJAH URO-01 di KRTI 2026: pesawat VTOL untuk logistik medis otomatis, ikut seleksi wilayah Agustus 2026.</span><span class="en">Team leader of GADJAH URO-01 at KRTI 2026: VTOL-plane glider for autonomous medical logistics, regional selection in August 2026.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span>Jan – Feb 2026</span></div>
+        <div class="xp-body">
+          <h3><span class="id">Kerja Praktik</span><span class="en">Engineering Intern</span></h3>
+          <div class="org xp-org">PT Diffana Vira Powerindo, Cilegon</div>
+          <ul>
+            <li><span class="id">Membuat dan menguji anemometer 3D dengan enam sensor untuk fluks karbon; selama uji 7 hari, 99,09% data berhasil terekam.</span><span class="en">Built and field-tested a six-sensor 3D anemometer for carbon-flux measurement; 99.09% data-acquisition success over a 7-day run.</span></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="xp-date"><span><span class="id">Agu</span><span class="en">Aug</span> 2025 – Jan 2026</span></div>
+        <div class="xp-body">
+          <h3><span class="id">Program Front-End &amp; Back-End dengan AI</span><span class="en">Front-End &amp; Back-End with AI Cohort</span></h3>
+          <div class="org xp-org"><span class="id">Asah dari Dicoding × Accenture</span><span class="en">Asah led by Dicoding × Accenture</span></div>
+          <ul>
+            <li><span class="id">Menyelesaikan materi pemrograman, Git/GitHub, web, dan JavaScript plus kelas mentor; tugas direvisi lewat review kode sampai lolos.</span><span class="en">Completed programming, Git/GitHub, web and JavaScript tracks plus instructor-led training; iterated on submissions through code review.</span></li>
+          </ul>
+        </div>
+      </li>
     </ol>
-    <h3 class="sub" style="margin-top:44px"><span class="id">Organisasi</span><span class="en">Organisations</span></h3>
+
+    <div class="subhead subhead-lg"><span class="id">Organisasi</span><span class="en">Organisations</span></div>
     <div class="orgs">
-      <div><h4><span class="id">Koordinator Program, Himatro Peduli Lingkungan</span><span class="en">Program Coordinator, Himatro Cares for the Environment</span></h4><div class="m">HIMATRO Unila · 2024</div><p><span class="id">Memimpin panitia inti bersih pantai, bekerja sama dengan Dinas Lingkungan Hidup, menyusun anggaran, dan mencari dana.</span><span class="en">Led the core committee of a beach clean-up, worked with the Environmental Agency, prepared the budget and secured funding.</span></p></div>
-      <div><h4>AIESEC Future Leaders</h4><div class="m">AIESEC in Universitas Lampung · Apr – Jun 2024</div><p><span class="id">Program pengembangan kepemimpinan selama tiga bulan.</span><span class="en">Three-month leadership development program.</span></p></div>
-      <div><h4><span class="id">Staf Sosial &amp; Kewirausahaan · Staf Media</span><span class="en">Social &amp; Entrepreneurship Staff · Media Staff</span></h4><div class="m">HIMATRO Unila · FOSSI FT Unila · 2024</div><p><span class="id">Aktif di organisasi mahasiswa di luar kegiatan teknik.</span><span class="en">Student association roles alongside engineering work.</span></p></div>
+      <div>
+        <h4><span class="id">Koordinator Program, Himatro Peduli Lingkungan</span><span class="en">Program Coordinator, Himatro Cares for the Environment</span></h4>
+        <div class="m">HIMATRO Unila · 2024</div>
+        <p><span class="id">Memimpin panitia inti bersih pantai, bekerja sama dengan Dinas Lingkungan Hidup, menyusun anggaran, dan mencari dana.</span><span class="en">Led the core committee of a beach clean-up, worked with the Environmental Agency, prepared the budget and secured funding.</span></p>
+      </div>
+      <div>
+        <h4>AIESEC Future Leaders</h4>
+        <div class="m">AIESEC in Universitas Lampung · Apr – Jun 2024</div>
+        <p><span class="id">Program pengembangan kepemimpinan selama tiga bulan.</span><span class="en">Three-month leadership development program.</span></p>
+      </div>
+      <div>
+        <h4><span class="id">Staf Sosial &amp; Kewirausahaan · Staf Media</span><span class="en">Social &amp; Entrepreneurship Staff · Media Staff</span></h4>
+        <div class="m">HIMATRO Unila · FOSSI FT Unila · 2024</div>
+        <p><span class="id">Aktif di organisasi mahasiswa di luar kegiatan teknik.</span><span class="en">Student association roles alongside engineering work.</span></p>
+      </div>
     </div>
 
-    <div class="label mono" style="margin-top:72px" id="awards"><span class="id">04.2 · Penghargaan</span><span class="en">04.2 · Awards</span></div>
-    <h2 class="h2"><span class="id">Penghargaan</span><span class="en">Awards</span></h2>
+    <div id="awards" class="subhead subhead-lg"><span class="id">04.2 · Penghargaan</span><span class="en">04.2 · Awards</span></div>
     <div class="awards">
-      <div class="award"><div class="mono"><span class="id">Des 2025</span><span class="en">Dec 2025</span></div><h4><span class="id">Juara 1, Inovasi Drone Teknologi Terbaru</span><span class="en">1st Place, Latest Drone Technology Innovation</span></h4><p><span class="id">Kompetisi Inovasi Drone Nasional (KIDN) 2025, Jakarta · diselenggarakan Arga Yasa Kirna bersama ASTTA, APDI, dan IDFA · ketua tim Gadjah URO</span><span class="en">National Drone Innovation Competition (KIDN) 2025, Jakarta · organised by Arga Yasa Kirna with ASTTA, APDI and IDFA · team leader, Gadjah URO</span></p></div>
-      <div class="award"><div class="mono">Sep 2024</div><h4><span class="id">Juara 2, Kontes Robot Terbang Indonesia (KRTI)</span><span class="en">Runner-up, Indonesian Aerial Robot Contest (KRTI)</span></h4><p><span class="id">Kategori Long Endurance Low Altitude · tim Unila Robotika &amp; Otomasi · kelistrikan flight controller</span><span class="en">Long Endurance Low Altitude · Unila Robotika &amp; Otomasi · flight-control electrical systems</span></p></div>
-      <div class="award alt"><div class="mono">2026</div><h4><span class="id">Mahasiswa riset terpilih, Riset Bestari Saintek</span><span class="en">Selected student researcher, Riset Bestari Saintek</span></h4><p><span class="id">Program riset yang didanai LPDP di Universitas Lampung</span><span class="en">LPDP-funded program at Universitas Lampung</span></p></div>
+      <div class="award">
+        <div class="mono"><span class="id">Des 2025</span><span class="en">Dec 2025</span></div>
+        <h4><span class="id">Juara 1, Inovasi Drone Teknologi Terbaru</span><span class="en">1st Place, Latest Drone Technology Innovation</span></h4>
+        <p><span class="id">Kompetisi Inovasi Drone Nasional (KIDN) 2025, Jakarta · diselenggarakan Arga Yasa Kirna bersama ASTTA, APDI, dan IDFA · ketua tim Gadjah URO</span><span class="en">National Drone Innovation Competition (KIDN) 2025, Jakarta · organised by Arga Yasa Kirna with ASTTA, APDI and IDFA · team leader, Gadjah URO</span></p>
+      </div>
+      <div class="award">
+        <div class="mono">Sep 2024</div>
+        <h4><span class="id">Juara 2, Kontes Robot Terbang Indonesia (KRTI)</span><span class="en">Runner-up, Indonesian Aerial Robot Contest (KRTI)</span></h4>
+        <p><span class="id">Kategori Long Endurance Low Altitude · tim Unila Robotika &amp; Otomasi · kelistrikan flight controller</span><span class="en">Long Endurance Low Altitude · Unila Robotika &amp; Otomasi · flight-control electrical systems</span></p>
+      </div>
+      <div class="award alt">
+        <div class="mono">2026</div>
+        <h4><span class="id">Mahasiswa riset terpilih, Riset Bestari Saintek</span><span class="en">Selected student researcher, Riset Bestari Saintek</span></h4>
+        <p><span class="id">Program riset yang didanai LPDP di Universitas Lampung</span><span class="en">LPDP-funded program at Universitas Lampung</span></p>
+      </div>
     </div>
 
-    <div class="label mono" style="margin-top:72px" id="certs"><span class="id">04.3 · Sertifikasi</span><span class="en">04.3 · Certifications</span></div>
-    <h2 class="h2"><span class="id">Sertifikasi &amp; pelatihan</span><span class="en">Certifications &amp; training</span></h2>
+    <div id="certs" class="subhead subhead-lg"><span class="id">04.3 · Sertifikasi &amp; pelatihan</span><span class="en">04.3 · Certifications &amp; training</span></div>
     <ul class="certs">
-      <li><span class="d">Nov 2026</span><div><strong><span class="id">Pengenalan Keselamatan Ketenagalistrikan (K2) &amp; SMK2</span><span class="en">Introduction to Electricity Safety (K2) &amp; SMK2</span></strong><span class="s"><span class="id">Kementerian ESDM RI (PPSDM KEBTKE) · 20 jam</span><span class="en">Ministry of Energy and Mineral Resources (PPSDM KEBTKE) · 20 hours</span></span><code>335/DL.06/BPE/2026.042</code></div></li>
-      <li><span class="d"><span class="id">Agu 2026</span><span class="en">Aug 2026</span></span><div><strong>Junior Remote Pilot Aeronautical Knowledge Course</strong><span class="s">Federasi Aero Sport Indonesia (FASI) · <span class="id">berlaku hingga Agu 2031</span><span class="en">valid to Aug 2031</span></span><code>20260684-JRPFASI</code></div></li>
-      <li><span class="d">Jan 2026</span><div><strong><span class="id">Program Front-End Web &amp; Back-End dengan AI</span><span class="en">Front-End Web &amp; Back-End with AI Cohort</span></strong><span class="s"><span class="id">Asah dari Dicoding × Accenture</span><span class="en">Asah led by Dicoding × Accenture</span></span><code>ASAH/GRAD/XXVI-01/F248D5Y0489</code></div></li>
-      <li><span class="d">2025</span><div><strong>Microsoft Certified: Azure AI Fundamentals</strong><span class="s">Microsoft</span></div></li>
-      <li><span class="d"><span class="id">Agu – Nov 2025</span><span class="en">Aug – Nov 2025</span></span><div><strong><span class="id">Kelas Dicoding</span><span class="en">Dicoding classes</span></strong><span class="s">Back-End Pemula dengan JavaScript · Dasar AI · Pengembangan Web Intermediate · Fundamental Front-End Web Development · Front-End Web untuk Pemula · Dasar Pemrograman JavaScript · Dasar Git dengan GitHub</span></div></li>
+      <li><span class="d">Nov 2026</span><div class="info"><strong><span class="id">Pengenalan Keselamatan Ketenagalistrikan (K2) &amp; SMK2</span><span class="en">Introduction to Electricity Safety (K2) &amp; SMK2</span></strong><span class="s"><span class="id">Kementerian ESDM RI (PPSDM KEBTKE) · 20 jam</span><span class="en">Ministry of Energy and Mineral Resources (PPSDM KEBTKE) · 20 hours</span></span><code>335/DL.06/BPE/2026.042</code></div></li>
+      <li><span class="d"><span class="id">Agu 2026</span><span class="en">Aug 2026</span></span><div class="info"><strong>Junior Remote Pilot Aeronautical Knowledge Course</strong><span class="s">Federasi Aero Sport Indonesia (FASI) · <span class="id">berlaku hingga Agu 2031</span><span class="en">valid to Aug 2031</span></span><code>20260684-JRPFASI</code></div></li>
+      <li><span class="d">Jan 2026</span><div class="info"><strong><span class="id">Program Front-End Web &amp; Back-End dengan AI</span><span class="en">Front-End Web &amp; Back-End with AI Cohort</span></strong><span class="s"><span class="id">Asah dari Dicoding × Accenture</span><span class="en">Asah led by Dicoding × Accenture</span></span><code>ASAH/GRAD/XXVI-01/F248D5Y0489</code></div></li>
+      <li><span class="d">2025</span><div class="info"><strong>Microsoft Certified: Azure AI Fundamentals</strong><span class="s">Microsoft</span></div></li>
+      <li><span class="d"><span class="id">Agu – Nov 2025</span><span class="en">Aug – Nov 2025</span></span><div class="info"><strong><span class="id">Kelas Dicoding</span><span class="en">Dicoding classes</span></strong><span class="s">Back-End Pemula dengan JavaScript · Dasar AI · Pengembangan Web Intermediate · Fundamental Front-End Web Development · Front-End Web untuk Pemula · Dasar Pemrograman JavaScript · Dasar Git dengan GitHub</span></div></li>
     </ul>
   </div>
-</section>
+</div>
 
 <!-- ================= 05 TOOLKIT ================= -->
 <section class="chapter" id="toolkit">
-  <div class="bg" style="background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.3px);background-size:22px 22px;filter:none;opacity:.25"></div>
   <div class="wrap">
-    <div class="num">05</div>
-    <div>
-      <div class="mono"><span class="id">Bab 05 · Toolkit</span><span class="en">Chapter 05 · Toolkit</span></div>
-      <h2><span class="id">Aplikasi &amp; Perangkat</span><span class="en">Software &amp; Hardware</span></h2>
-      <p><span class="id">Aplikasi yang saya kuasai, dikelompokkan per bidang, beserta contoh pemakaiannya di proyek.</span><span class="en">The software I use, grouped by field, with where I used it.</span></p>
+    <div class="chapter-bar">
+      <div>
+        <div class="mono"><span class="id">05 / Toolkit</span><span class="en">05 / Toolkit</span></div>
+        <h2><span class="id">Aplikasi &amp; Perangkat</span><span class="en">Software &amp; Hardware</span></h2>
+        <p><span class="id">Aplikasi yang saya kuasai, dikelompokkan per bidang, beserta contoh pemakaiannya di proyek.</span><span class="en">The software I use, grouped by field, with where I used it.</span></p>
+      </div>
     </div>
   </div>
 </section>
-<section style="padding-top:48px">
+
+<div class="chapter-body">
   <div class="wrap">
     <div class="kit">
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><div class="mono">A</div><h3><span class="id">Desain PCB &amp; Simulasi Rangkaian</span><span class="en">PCB Design &amp; Circuit Simulation</span></h3></div></div>
-        <ul class="apps"><li><b>KiCad</b><small><span class="id">Skematik dan layout PCB 4 lapis, ERC/DRC</span><span class="en">Schematic and 4-layer PCB layout, ERC/DRC</span></small></li><li><b>ngspice / SPICE</b><small><span class="id">Simulasi rangkaian sebelum PCB dicetak</span><span class="en">Circuit simulation before fabrication</span></small></li><li><b>JLCPCB</b><small><span class="id">Gerber, BOM, dan CPL untuk produksi</span><span class="en">Gerber, BOM and CPL for production</span></small></li></ul></div>
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><div><div class="mono">B</div><h3><span class="id">Pemrograman &amp; Firmware</span><span class="en">Programming &amp; Firmware</span></h3></div></div>
-        <ul class="apps"><li><b>Arduino C/C++</b><small><span class="id">Firmware Portenta H7 dan ESP32</span><span class="en">Portenta H7 and ESP32 firmware</span></small></li><li><b>Python</b><small><span class="id">Olah data sensor, cek pin, Random Forest</span><span class="en">Sensor data, pin checks, Random Forest</span></small></li><li><b>MATLAB</b><small><span class="id">Analisis dan komputasi teknik</span><span class="en">Engineering analysis and computation</span></small></li><li><b>JavaScript · React</b><small><span class="id">Dashboard web untuk menampilkan data</span><span class="en">Web dashboards to show the data</span></small></li></ul></div>
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></span><div><div class="mono">C</div><h3><span class="id">UAV &amp; Ground Control</span><span class="en">UAV &amp; Ground Control</span></h3></div></div>
-        <ul class="apps"><li><b>Mission Planner</b><small><span class="id">Misi waypoint, kalibrasi, analisis log</span><span class="en">Waypoint missions, calibration, log analysis</span></small></li><li><b>ArduPilot</b><small>ArduPlane, ArduCopter, QuadPlane</small></li><li><b>ExpressLRS</b><small><span class="id">Remote control dan pengaturan link radio</span><span class="en">RC link setup</span></small></li></ul></div>
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><div class="mono">D</div><h3><span class="id">Pemetaan &amp; GIS</span><span class="en">Mapping &amp; GIS</span></h3></div></div>
-        <ul class="apps"><li><b>Agisoft Metashape</b><small><span class="id">Ortomosaik, DSM/DEM dari foto drone</span><span class="en">Orthomosaics and DSM/DEM from drone photos</span></small></li><li><b>WebODM</b><small><span class="id">Pengolahan foto udara</span><span class="en">Aerial image processing</span></small></li><li><b>QGIS</b><small><span class="id">Analisis spasial, klasifikasi, layout peta</span><span class="en">Spatial analysis, classification, map layout</span></small></li><li><b>Sentinel-1 / Sentinel-2</b><small><span class="id">Data citra satelit</span><span class="en">Satellite imagery</span></small></li></ul></div>
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><div><div class="mono">E</div><h3><span class="id">Desain Mekanik &amp; Simulasi</span><span class="en">Mechanical Design &amp; Simulation</span></h3></div></div>
-        <ul class="apps"><li><b>SolidWorks</b><small><span class="id">Casing dan kepala sensor</span><span class="en">Housings and sensor heads</span></small></li><li><b>CFD</b><small><span class="id">Simulasi aliran udara di sekitar alat dan drone</span><span class="en">Airflow around instruments and drones</span></small></li><li><b><span class="id">Cetak 3D</span><span class="en">3D printing</span></b><small>PETG, PLA</small></li></ul></div>
-      <div class="cat reveal"><div class="cat-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9H7z"/></svg></span><div><div class="mono">F</div><h3><span class="id">Data, Cloud &amp; Kolaborasi</span><span class="en">Data, Cloud &amp; Collaboration</span></h3></div></div>
-        <ul class="apps"><li><b>MQTT</b><small><span class="id">Kirim data sensor ke dashboard</span><span class="en">Sensor data to dashboards</span></small></li><li><b>Git &amp; GitHub</b><small><span class="id">Versi kode dan dokumentasi</span><span class="en">Code versioning and docs</span></small></li><li><b>Azure AI</b><small><span class="id">Tersertifikasi Azure AI Fundamentals</span><span class="en">Certified Azure AI Fundamentals</span></small></li></ul></div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">A</span><h3><span class="id">Desain PCB &amp; Simulasi Rangkaian</span><span class="en">PCB Design &amp; Circuit Simulation</span></h3></div>
+        <ul class="apps">
+          <li><b>KiCad</b><small><span class="id">Skematik dan layout PCB 4 lapis, ERC/DRC</span><span class="en">Schematic and 4-layer PCB layout, ERC/DRC</span></small></li>
+          <li><b>ngspice / SPICE</b><small><span class="id">Simulasi rangkaian sebelum PCB dicetak</span><span class="en">Circuit simulation before fabrication</span></small></li>
+          <li><b>JLCPCB</b><small><span class="id">Gerber, BOM, dan CPL untuk produksi</span><span class="en">Gerber, BOM and CPL for production</span></small></li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">B</span><h3><span class="id">Pemrograman &amp; Firmware</span><span class="en">Programming &amp; Firmware</span></h3></div>
+        <ul class="apps">
+          <li><b>Arduino C/C++</b><small><span class="id">Firmware Portenta H7 dan ESP32</span><span class="en">Portenta H7 and ESP32 firmware</span></small></li>
+          <li><b>Python</b><small><span class="id">Olah data sensor, cek pin, Random Forest</span><span class="en">Sensor data, pin checks, Random Forest</span></small></li>
+          <li><b>MATLAB</b><small><span class="id">Analisis dan komputasi teknik</span><span class="en">Engineering analysis and computation</span></small></li>
+          <li><b>JavaScript · React</b><small><span class="id">Dashboard web untuk menampilkan data</span><span class="en">Web dashboards to show the data</span></small></li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">C</span><h3><span class="id">UAV &amp; Ground Control</span><span class="en">UAV &amp; Ground Control</span></h3></div>
+        <ul class="apps">
+          <li><b>Mission Planner</b><small><span class="id">Misi waypoint, kalibrasi, analisis log</span><span class="en">Waypoint missions, calibration, log analysis</span></small></li>
+          <li><b>ArduPilot</b><small>ArduPlane, ArduCopter, QuadPlane</small></li>
+          <li><b>ExpressLRS</b><small><span class="id">Remote control dan pengaturan link radio</span><span class="en">RC link setup</span></small></li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">D</span><h3><span class="id">Pemetaan &amp; GIS</span><span class="en">Mapping &amp; GIS</span></h3></div>
+        <ul class="apps">
+          <li><b>Agisoft Metashape</b><small><span class="id">Ortomosaik, DSM/DEM dari foto drone</span><span class="en">Orthomosaics and DSM/DEM from drone photos</span></small></li>
+          <li><b>WebODM</b><small><span class="id">Pengolahan foto udara</span><span class="en">Aerial image processing</span></small></li>
+          <li><b>QGIS</b><small><span class="id">Analisis spasial, klasifikasi, layout peta</span><span class="en">Spatial analysis, classification, map layout</span></small></li>
+          <li><b>Sentinel-1 / Sentinel-2</b><small><span class="id">Data citra satelit</span><span class="en">Satellite imagery</span></small></li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">E</span><h3><span class="id">Desain Mekanik &amp; Simulasi</span><span class="en">Mechanical Design &amp; Simulation</span></h3></div>
+        <ul class="apps">
+          <li><b>SolidWorks</b><small><span class="id">Casing dan kepala sensor</span><span class="en">Housings and sensor heads</span></small></li>
+          <li><b>CFD</b><small><span class="id">Simulasi aliran udara di sekitar alat dan drone</span><span class="en">Airflow around instruments and drones</span></small></li>
+          <li><b><span class="id">Cetak 3D</span><span class="en">3D printing</span></b><small>PETG, PLA</small></li>
+        </ul>
+      </div>
+      <div class="cat">
+        <div class="cat-h"><span class="mono">F</span><h3><span class="id">Data, Cloud &amp; Kolaborasi</span><span class="en">Data, Cloud &amp; Collaboration</span></h3></div>
+        <ul class="apps">
+          <li><b>MQTT</b><small><span class="id">Kirim data sensor ke dashboard</span><span class="en">Sensor data to dashboards</span></small></li>
+          <li><b>Git &amp; GitHub</b><small><span class="id">Versi kode dan dokumentasi</span><span class="en">Code versioning and docs</span></small></li>
+          <li><b>Azure AI</b><small><span class="id">Tersertifikasi Azure AI Fundamentals</span><span class="en">Certified Azure AI Fundamentals</span></small></li>
+        </ul>
+      </div>
     </div>
-    <div class="hw reveal">
+
+    <div class="hw">
       <div class="mono"><span class="id">Perangkat keras &amp; protokol</span><span class="en">Hardware &amp; protocols</span></div>
       <h3><span class="id">Yang biasa saya pegang di meja kerja dan di lapangan</span><span class="en">What I work with on the bench and in the field</span></h3>
-      <div class="tools"><span>Arduino Portenta H7 (STM32H7)</span><span>ESP32</span><span>Raspberry Pi</span><span>Pixhawk 6C</span><span>Pixhawk 2.4.8</span><span>DJI Phantom 4 Pro</span><span>LoRa SX1268</span><span>I²C</span><span>SPI</span><span>UART</span><span>USB</span><span>RS-485</span><span><span class="id">Solder &amp; wiring</span><span class="en">Soldering &amp; wiring</span></span></div>
+      <div class="tools"><span>Arduino Portenta H7 (STM32H7)</span><span>ESP32</span><span>Raspberry Pi</span><span>Pixhawk 6C</span><span>Pixhawk 2.4.8</span><span>DJI Phantom 4 Pro</span><span>LoRa SX1268</span><span>TI TUSS4470</span><span>TI TDC7200</span><span>I²C</span><span>SPI</span><span>UART</span><span>USB</span><span>RS-485</span><span><span class="id">Solder &amp; wiring</span><span class="en">Soldering &amp; wiring</span></span></div>
     </div>
   </div>
-</section>
+</div>
 </main>
 
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact">
-  <div class="grid-bg"></div>
-  <div class="wrap">
+  <div class="wrap contact-grid">
     <div>
-      <div class="label mono"><span class="id">Kontak</span><span class="en">Contact</span></div>
+      <div class="sec-label mono"><span class="id">Kontak</span><span class="en">Contact</span></div>
       <h2 class="h2"><span class="id">Mari terhubung</span><span class="en">Let's talk</span></h2>
       <p class="lead"><span class="id">Saya mencari pekerjaan di bidang drone (UAV), sistem embedded, riset dan pengembangan hardware, serta instrumentasi IoT. Saya tinggal di Bandar Lampung dan bersedia ditempatkan di luar kota.</span><span class="en">I'm looking for roles in UAV engineering, embedded systems, hardware R&amp;D and IoT instrumentation. Based in Bandar Lampung and open to relocation.</span></p>
       <div class="btns">
@@ -807,74 +1492,201 @@ dialog .bar .btn{height:38px}
       </div>
     </div>
     <dl class="clist">
-      <div><dt>Email</dt><dd><a href="mailto:dimashusen05@gmail.com">dimashusen05@gmail.com</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:dimashusen2005@gmail.com">dimashusen2005@gmail.com</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/dimashusen" target="_blank" rel="noopener">linkedin.com/in/dimashusen</a></dd></div>
       <div><dt>GitHub</dt><dd><a href="https://github.com/dimashusen" target="_blank" rel="noopener">github.com/dimashusen</a></dd></div>
       <div><dt><span class="id">Lokasi</span><span class="en">Location</span></dt><dd>Bandar Lampung, Lampung, Indonesia</dd></div>
     </dl>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Dimas Husen</span><span><span class="id">Teknik Elektro, Universitas Lampung</span><span class="en">Electrical Engineering, Universitas Lampung</span></span></div></footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Dimas Husen</span>
+    <span><span class="id">Teknik Elektro, Universitas Lampung</span><span class="en">Electrical Engineering, Universitas Lampung</span></span>
+  </div>
+</footer>
 
 <dialog id="lightbox" aria-label="Image viewer">
-  <img id="lb-img" alt="">
-  <div class="bar"><span id="lb-cap"></span><button class="btn" type="button" id="lb-close"><span class="id">Tutup</span><span class="en">Close</span></button></div>
+  <div class="lb-stage">
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <div class="lb-meta">
+        <span class="lb-count" id="lb-count"></span>
+        <span id="lb-cap"></span>
+      </div>
+      <div class="lb-controls">
+        <button class="lb-btn" type="button" id="lb-prev" aria-label="Previous image">← Prev</button>
+        <button class="lb-btn" type="button" id="lb-next" aria-label="Next image">Next →</button>
+        <button class="lb-btn" type="button" id="lb-close"><span class="id">Tutup</span><span class="en">Close</span></button>
+      </div>
+    </div>
+  </div>
 </dialog>
 
 <script>
 (function(){
-  var root=document.documentElement;
+  var root = document.documentElement;
+  var EMAIL = 'dimashusen2005@gmail.com';
+
   function setLang(l){
-    root.setAttribute('data-lang',l);root.setAttribute('lang',l);
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
-    try{localStorage.setItem('dh-lang-v2',l)}catch(e){}
+    var lang = l === 'en' ? 'en' : 'id';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    document.title = lang === 'en' ? 'Dimas Husen | Portfolio' : 'Dimas Husen | Portofolio';
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+    });
+    try { localStorage.setItem('dh-lang-v2', lang); } catch(e) {}
   }
-  var saved=null;try{saved=localStorage.getItem('dh-lang-v2')}catch(e){}
-  setLang(saved==='en'?'en':'id');
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
-
-  var menu=document.getElementById('menu'),burger=document.getElementById('burger');
-  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(o))});
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
-
-  var bar=document.getElementById('progress');
-  function prog(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(Math.max(0,Math.min(1,p))*100)+'%'}
-  window.addEventListener('scroll',prog,{passive:true});prog();
-
-  var links=[].slice.call(menu.querySelectorAll('a'));
-  var ids=['about','uav','embedded','mapping','experience','toolkit','contact'];
-  var groups={skyflux:'uav',vtol:'uav','uav-other':'uav',anemometer:'embedded',internship:'embedded',ecoenzyme:'embedded','emb-other':'embedded',mangrove:'mapping',work:'experience',awards:'experience',certs:'experience'};
-  function spy(){
-    var y=window.scrollY+140,cur=null;
-    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
-    document.querySelectorAll('section[id],article[id]').forEach(function(el){if(groups[el.id]&&el.offsetTop<=y){var g=groups[el.id];if(ids.indexOf(g)>=ids.indexOf(cur||''))cur=g}});
-    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
-  }
-  window.addEventListener('scroll',spy,{passive:true});spy();
-
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
-
-  var EMAIL='dimashusen05@gmail.com',out=document.getElementById('copied');
-  document.getElementById('copy-email').addEventListener('click',function(){
-    var ok=root.getAttribute('data-lang')==='id'?'Email tersalin':'Email copied';
-    try{navigator.clipboard.writeText(EMAIL).then(function(){out.textContent=ok},function(){out.textContent=EMAIL})}catch(e){out.textContent=EMAIL}
-    setTimeout(function(){out.textContent=''},2600);
+  var saved = null;
+  try { saved = localStorage.getItem('dh-lang-v2'); } catch(e) {}
+  setLang(saved === 'en' ? 'en' : 'id');
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.set); });
   });
 
-  var lb=document.getElementById('lightbox'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');
-  document.querySelectorAll('.media button,.mini .th button').forEach(function(b){
-    b.addEventListener('click',function(){
-      var img=b.querySelector('img');li.src=img.src;li.alt=img.alt;
-      var fc=b.closest('figure'),cap=img.alt;
-      if(fc){var c=fc.querySelector('figcaption .'+root.getAttribute('data-lang'));if(c)cap=c.textContent}
-      lc.textContent=cap;if(lb.showModal)lb.showModal();
+  /* Mobile menu */
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
     });
   });
-  document.getElementById('lb-close').addEventListener('click',function(){lb.close()});
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+
+  /* Scroll progress bar */
+  var bar = document.getElementById('progress');
+  function prog(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    bar.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
+  }
+  window.addEventListener('scroll', prog, {passive: true});
+  prog();
+
+  /* Active section scrollspy */
+  var links = [].slice.call(menu.querySelectorAll('a'));
+  var ids = ['about','uav','embedded','mapping','experience','toolkit','contact'];
+  var groups = {
+    skyflux:'uav', vtol:'uav', 'uav-other':'uav',
+    anemometer:'embedded', internship:'embedded', ecoenzyme:'embedded', 'emb-other':'embedded',
+    mangrove:'mapping',
+    work:'experience', awards:'experience', certs:'experience'
+  };
+  function spy(){
+    var y = window.scrollY + 130;
+    var cur = null;
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = id;
+    });
+    document.querySelectorAll('article[id],div[id],h3[id]').forEach(function(el){
+      var g = groups[el.id];
+      if (g && el.getBoundingClientRect().top + window.scrollY <= y) {
+        if (ids.indexOf(g) >= ids.indexOf(cur || '')) cur = g;
+      }
+    });
+    links.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', spy, {passive: true});
+  spy();
+
+  /* Copy email */
+  var out = document.getElementById('copied');
+  var timer = null;
+  document.getElementById('copy-email').addEventListener('click', function(){
+    var ok = root.getAttribute('data-lang') === 'en' ? 'Email copied' : 'Email tersalin';
+    if (timer) clearTimeout(timer);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(
+        function(){ out.textContent = ok; },
+        function(){ out.textContent = EMAIL; }
+      );
+    } else {
+      out.textContent = EMAIL;
+    }
+    timer = setTimeout(function(){ out.textContent = ''; }, 2600);
+  });
+
+  /* Grouped Lightbox with Prev/Next & Keyboard Nav */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbCount = document.getElementById('lb-count');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lbClose = document.getElementById('lb-close');
+  var activeGroup = [];
+  var activeIndex = 0;
+
+  function captionFor(btn){
+    var img = btn.querySelector('img');
+    var lang = root.getAttribute('data-lang') || 'id';
+    var fig = btn.closest('figure');
+    if (fig) {
+      var capEl = fig.querySelector('figcaption .' + lang);
+      if (capEl) return capEl.textContent;
+      var raw = fig.querySelector('figcaption');
+      if (raw) return raw.textContent;
+    }
+    var mini = btn.closest('.mini');
+    if (mini) {
+      var titleEl = mini.querySelector('h4 .' + lang) || mini.querySelector('h4');
+      if (titleEl) return titleEl.textContent;
+    }
+    return img ? img.alt : '';
+  }
+
+  function renderLightbox(){
+    if (!activeGroup.length) return;
+    var btn = activeGroup[activeIndex];
+    var img = btn.querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = captionFor(btn);
+    lbCount.textContent = (activeIndex + 1) + ' / ' + activeGroup.length;
+    var single = activeGroup.length <= 1;
+    lbPrev.disabled = single;
+    lbNext.disabled = single;
+  }
+
+  function stepLightbox(delta){
+    if (activeGroup.length <= 1) return;
+    activeIndex = (activeIndex + delta + activeGroup.length) % activeGroup.length;
+    renderLightbox();
+  }
+
+  document.querySelectorAll('.media button, .mini .th button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var container = btn.closest('.media, .minis');
+      activeGroup = container
+        ? [].slice.call(container.querySelectorAll('button')).filter(function(b){ return !!b.querySelector('img'); })
+        : [btn];
+      activeIndex = Math.max(0, activeGroup.indexOf(btn));
+      renderLightbox();
+      if (lb.showModal) lb.showModal();
+    });
+  });
+
+  lbPrev.addEventListener('click', function(){ stepLightbox(-1); });
+  lbNext.addEventListener('click', function(){ stepLightbox(1); });
+  lbClose.addEventListener('click', function(){ lb.close(); });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb) lb.close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    else if (e.key === 'ArrowRight') stepLightbox(1);
+  });
 })();
 </script>
 </body>
